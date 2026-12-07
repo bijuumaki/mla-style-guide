@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MLA Style Working Guide</title>
+<meta name="claude:search" content="A single-page study guide to MLA style, 9th edition, organized into chapters and foldable topics. Readers browse a chapter rail, search rules, follow flowcharts and analogies, read example citations, tick a checklist and try practice items. Clean paper-and-navy look with light and dark themes. Also called an MLA cheat sheet or citation handbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">
+<style>
+/* Plan: left chapter rail + reading column; cool paper, navy accent; flow strips for sequences; analogy and conflict callouts */
+:root{--bg:#f4f6f9;--panel:#fff;--ink:#16202c;--mute:#586577;--line:#dbe1e9;--acc:#0b3d91;--acc-soft:#e6edf9;--warn:#8a4f00;--warn-soft:#fff2d9;--new:#0b6a4d;--new-soft:#def4ea;--bk:#62399a;--bk-soft:#eee7f8;--bur:#8a1c3a;--bur-soft:#f8e8ec;--disp:"Source Serif 4",Georgia,serif;--body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d131a;--panel:#141c26;--ink:#e5eaf1;--mute:#97a5b6;--line:#243041;--acc:#8db6ff;--acc-soft:#18263f;--warn:#ffc46b;--warn-soft:#33270e;--new:#6fd8b0;--new-soft:#10301f;--bk:#c5a7f0;--bk-soft:#2a2040;--bur:#f0a3b5;--bur-soft:#34171f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d131a;--panel:#141c26;--ink:#e5eaf1;--mute:#97a5b6;--line:#243041;--acc:#8db6ff;--acc-soft:#18263f;--warn:#ffc46b;--warn-soft:#33270e;--new:#6fd8b0;--new-soft:#10301f;--bk:#c5a7f0;--bk-soft:#2a2040;--bur:#f0a3b5;--bur-soft:#34171f;color-scheme:dark}
+/* type roles: 13 small/labels · 15 code · 16 UI/secondary · 17 body · 18 lead · 22 subsection · fluid h2/h1 */
+:root{--fs-s:13px;--fs-code:15px;--fs-ui:16px;--fs-body:17px;--fs-lead:18px;--fs-h3:22px;--measure:35rem}
+*{box-sizing:border-box}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs-body)/1.6 var(--body)}
+a{color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+h1,h2,h3,h4{font-family:var(--disp);text-wrap:balance;line-height:1.2;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--acc);z-index:50}
+.shell{display:grid;grid-template-columns:310px minmax(0,1fr);min-height:100vh}
+#rail{position:sticky;top:0;height:100vh;overflow:auto;background:var(--panel);border-right:1px solid var(--line);padding:16px 14px 40px}
+#rail .brand{font:700 var(--fs-lead)/1.2 var(--disp);margin:4px 4px 12px}
+#rail .brand small{display:block;font:400 var(--fs-s)/1.4 var(--body);color:var(--mute);margin-top:2px}
+.tools{display:flex;gap:6px;margin:0 0 10px}
+.tools input{flex:1;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;min-height:44px}
+.btn{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:7px 10px;font:600 var(--fs-s) var(--body);cursor:pointer}
+.btn:hover{border-color:var(--acc)}
+#count{font-size:var(--fs-s);color:var(--mute);margin:0 4px 8px;min-height:18px}
+.toc .part{font:700 var(--fs-s)/1.3 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:16px 4px 4px}
+.toc a{display:block;text-decoration:none;color:var(--ink);padding:7px 8px;border-radius:6px;font-size:var(--fs-ui);line-height:1.35}
+.toc a:hover{background:var(--acc-soft)}
+.toc a.ch{font-weight:600}
+.toc a.active{background:var(--acc-soft);color:var(--acc)}
+.toc .subs{margin:0 0 4px 12px;border-left:2px solid var(--line);padding-left:6px;display:none}
+.toc .grp.open .subs{display:block}
+.toc .subs a{font-size:var(--fs-ui);color:var(--mute);padding:5px 8px}
+.toc .subs a.active{color:var(--acc);background:none;font-weight:600}
+.toc .hide{display:none}
+#thm{position:fixed;top:12px;right:14px;z-index:45;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+#thm:hover{border-color:var(--acc);color:var(--acc)}
+#thm .i-sun{display:none}
+:root[data-dark] #thm .i-moon{display:none}
+:root[data-dark] #thm .i-sun{display:block}
+main{padding:28px 40px 80px;max-width:1000px;width:100%}
+.hero{padding:6px 0 20px}
+.hero .eyebrow{font:700 var(--fs-s)/1.3 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.hero h1{font-size:clamp(32px,5vw,48px);margin:6px 0 10px}
+.hero p{max-width:var(--measure);color:var(--mute);margin:0 0 8px;font-size:var(--fs-lead)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{font-size:var(--fs-s);border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:3px 11px;color:var(--mute)}
+.chapter{margin:36px 0 0}
+.chapter>header{border-top:3px solid var(--acc);padding-top:14px;margin-bottom:10px}
+.chapter>header .no{font:700 var(--fs-s)/1.3 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.chapter>header h2{font-size:clamp(26px,3.6vw,36px);margin-top:4px}
+.chapter>header p{color:var(--mute);margin:8px 0 0;max-width:var(--measure)}
+details.topic{margin:30px 0 0}
+details.topic>summary{cursor:default;list-style:none;padding:0 0 8px;border-bottom:1px solid var(--line);display:block}
+details.topic>summary::-webkit-details-marker{display:none}
+details.topic>summary h3{font-size:var(--fs-h3);line-height:1.25}
+.body{padding:6px 0 0}
+.body>*:first-child{margin-top:0}
+.body p{margin:10px 0;max-width:var(--measure)}
+.body ul,.body ol{margin:8px 0 12px;padding-left:22px;max-width:var(--measure)}
+.body li{margin:4px 0}
+.body h4{font:700 var(--fs-ui)/1.3 var(--body);margin:18px 0 4px;color:var(--acc)}
+.tag{display:inline-block;font:700 var(--fs-s)/1 var(--body);letter-spacing:.04em;text-transform:uppercase;padding:4px 7px;border-radius:5px;vertical-align:1px;margin-right:4px}
+.tag.new{background:var(--new-soft);color:var(--new)}
+.tag.bk{background:var(--bk-soft);color:var(--bk)}
+.tag.chk{background:var(--warn-soft);color:var(--warn)}
+.call{border-radius:10px;padding:10px 14px;margin:12px 0;max-width:calc(var(--measure) + 2rem);font-size:var(--fs-ui)}
+.call.an{background:var(--acc-soft);border-left:4px solid var(--acc)}
+.call.cf{background:var(--warn-soft);border-left:4px solid var(--warn)}
+.call.nw{background:var(--new-soft);border-left:4px solid var(--new)}
+.call b.l{display:block;font:700 var(--fs-s)/1.3 var(--body);letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.tw{overflow-x:auto;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;font-size:var(--fs-ui);min-width:520px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font:700 var(--fs-s)/1.3 var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--mute);background:var(--bg)}
+code,.ex{font-family:var(--mono);font-size:var(--fs-code)}
+.ex{display:block;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0;max-width:44rem;white-space:pre-wrap;line-height:1.55}
+.ex.ok{background:var(--new-soft);border-color:color-mix(in srgb,var(--new) 25%,transparent)}
+.ex.ok::before{content:"Do  ";font-weight:700;color:var(--new)}
+.ex.no{background:var(--bur-soft);border-color:color-mix(in srgb,var(--bur) 25%,transparent)}
+.ex.no::before{content:"Avoid  ";font-weight:700;color:var(--bur)}
+ol.flow{list-style:none;display:block;padding:14px 16px 4px;margin:14px 0 18px;max-width:560px;counter-reset:s;background:var(--bg);border:1px solid var(--line);border-radius:14px}
+ol.flow>li{counter-increment:s;position:relative;padding:2px 0 18px 46px;min-height:30px;font-size:var(--fs-ui);line-height:1.4;margin:0;text-align:left}
+ol.flow>li::before{content:counter(s);position:absolute;top:0;left:0;width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--panel);font:700 var(--fs-s)/28px var(--body);text-align:center;z-index:1}
+ol.flow>li:not(:last-child)::after{content:"";position:absolute;top:32px;bottom:4px;left:13px;width:2px;background:repeating-linear-gradient(180deg,var(--mute) 0 5px,transparent 5px 9px)}
+ol.flow>li.dec::before{content:"?";background:var(--warn);border-radius:6px;transform:rotate(45deg) scale(.82);font-size:0}
+ol.flow>li.dec b{color:var(--warn)}
+ol.flow>li.end::before{content:"\2713";background:var(--new);font-size:var(--fs-ui)}
+ol.flow b{display:block;font-size:var(--fs-ui);margin-bottom:1px;color:var(--ink)}
+.flowcap{font-size:var(--fs-s);color:var(--mute);margin:-6px 0 12px}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin:18px 0 0;flex-wrap:wrap}
+.nav2 a{display:inline-flex;align-items:center;min-height:44px;color:var(--acc);text-decoration:none;font-weight:600;font-size:var(--fs-ui)}
+.nav2 a:hover{text-decoration:none;opacity:.75}
+.gloss{margin:8px 0;max-width:var(--measure)}
+.gloss dt{font-weight:700;margin-top:12px;font-family:var(--disp);font-size:var(--fs-lead)}
+.gloss dd{margin:2px 0 0}
+.jumplist{columns:1;padding-left:20px;margin:12px 0}
+.jumplist li{margin:5px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jumplist span{font-size:var(--fs-s);color:var(--mute)}
+body:not(.searching) .chapter.off,body:not(.searching) .hero.off{display:none}
+@media print{.chapter.off,.hero.off{display:block!important}}
+.src2{margin:4px 0 0;font-size:var(--fs-s);color:var(--mute);opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#empty{display:none;padding:30px;text-align:center;color:var(--mute)}
+footer.src{margin:56px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:var(--fs-s);color:var(--mute);opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:900px){
+.shell{display:block}
+#rail{position:fixed;inset:0 auto 0 0;width:min(86vw,330px);transform:translateX(-102%);transition:transform .2s;z-index:40;box-shadow:0 0 30px rgba(0,0,0,.25)}
+body.open #rail{transform:none}
+main{padding:22px 16px 90px}
+}
+#ham{position:fixed;top:12px;left:14px;z-index:46;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+#ham:hover{border-color:var(--acc);color:var(--acc)}
+#rail .brand{margin:4px 4px 12px 58px;min-height:44px}
+@media (min-width:901px){.shell{transition:grid-template-columns .2s}body.collapsed .shell{grid-template-columns:0 minmax(0,1fr)}body.collapsed #rail{visibility:hidden;padding:0;border:0;overflow:hidden}body.collapsed main{padding-left:72px}}
+@media (max-width:900px){main{padding-top:64px!important}}
+#chk label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;min-height:44px}
+#chk input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:var(--acc)}
+@media (pointer:coarse){.toc a{padding:11px 10px}.toc .subs a{padding:11px 10px}}
+table.jump{min-width:0;max-width:34rem}
+table.jump th{background:none;padding-left:0}
+table.jump th,table.jump td{border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+table.jump td{padding:9px 10px 9px 0}
+table.jump td:last-child,table.jump th:last-child{width:9.5rem;color:var(--mute);white-space:nowrap}
+/* squircle containers: corner-shape where supported, rounded-square fallback elsewhere */
+.ex,.call,ol.flow,#ham,#thm{corner-shape:squircle}
+.ex{border-radius:16px}
+.call{border-radius:18px}
+ol.flow{border-radius:26px}
+#ham,#thm{border-radius:18px}
+@media print{#ham,#rail,#bar,.nav2{display:none}.shell{display:block}details.topic>.body{display:block}}
+.body details>summary{cursor:pointer;font-weight:600;color:var(--acc);margin:4px 0}
+.body details[open]>summary{margin-bottom:6px}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<button id="thm" type="button" aria-label="Switch to dark theme" title="Switch theme"><svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+<button id="ham" type="button" aria-label="Toggle chapters menu" aria-controls="rail" aria-expanded="true" title="Chapters"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="shell">
+<nav id="rail" aria-label="Chapters">
+  <div class="brand">MLA Style Working Guide<small>Based off MLA 9th edition</small></div>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search rules  ( / )" aria-label="Search rules" autocomplete="off">
+  </div>
+  <div id="count" aria-live="polite"></div>
+  <div class="toc" id="toc"></div>
+</nav>
+<main id="main">
+<div class="hero">
+  <div class="eyebrow">Modern Language Association, 9th edition</div>
+  <h1>MLA Style Working Guide</h1>
+  <p>Every rule from the uploaded QuickStudy guide, organized into chapters and topics: research, integrity, paper format, in-text citations, mechanics and the Works Cited page, with flowcharts, analogies and practice items.</p>
+  <div class="chips"><span class="chip">4 parts</span><span class="chip">14 chapters</span><span class="chip">Glossary</span><span class="chip">Practice and checklist</span><span class="chip">Built from your uploaded PDF</span></div>
+</div>
+
+<section class="chapter" id="start" data-part="Start here" data-title="How to use this guide">
+<header><div class="no">Start here</div><h2>How to use this guide</h2>
+<p>Read it top to bottom, jump to a chapter or topic from the rail, or search.</p></header>
+
+<details class="topic" id="start-how" open><summary><h3>How this guide was built</h3></summary><div class="body">
+<p>The chapter order regroups the six pages of the uploaded <i>MLA Guidelines, 9th Edition</i> QuickStudy outline (BarCharts, 2022) into a book-like sequence: research first, then the paper, then mechanics, then the Works Cited page. Every rule in the outline is here. Nothing was added from outside it, except where a <span class="tag chk">Check</span> note says so.</p>
+<p>The outline is a condensed review, not the MLA Handbook itself, and its own copyright page says it cannot cover every rule. Your instructor's instructions always come first.</p>
+<h4>Tags used on this page</h4>
+<div class="tw"><table><tr><th>Tag</th><th>Meaning</th></tr>
+<tr><td><span class="tag bk">Guide</span></td><td>A rule or example taken straight from the uploaded QuickStudy outline.</td></tr>
+<tr><td><span class="tag chk">Check</span></td><td>The outline contradicts itself, contains a likely typo, or differs from what I understand the MLA Handbook to say. Look it up before relying on it. All of them are collected in the appendix.</td></tr></table></div>
+<div class="call an"><b class="l">Analogy</b>Think of MLA style as a shipping label. Every parcel (source) gets the same few boxes filled in (who sent it, what it is, where it came from, when), so anyone can trace it back to its origin. The rules in this guide are just the instructions for filling in the boxes the same way every time.</div>
+</div></details>
+
+<details class="topic" id="start-jump" open><summary><h3>Find a rule fast</h3></summary><div class="body">
+<div class="tw"><table class="jump"><tr><th>Rule</th><th>Where</th></tr>
+<tr><td><a href="#ch3-forms">What counts as plagiarism</a></td><td>Chapter 3</td></tr>
+<tr><td><a href="#ch4-layout">Page setup and margins</a></td><td>Chapter 4</td></tr>
+<tr><td><a href="#ch4-firstpage">First page (no title page)</a></td><td>Chapter 4</td></tr>
+<tr><td><a href="#ch5-basics">Parenthetical citations</a></td><td>Chapter 5</td></tr>
+<tr><td><a href="#ch5-special">No author, no page number</a></td><td>Chapter 5</td></tr>
+<tr><td><a href="#ch5-multi">qtd. in, several sources</a></td><td>Chapter 5</td></tr>
+<tr><td><a href="#ch8-titles">Italics or quotation marks?</a></td><td>Chapter 8</td></tr>
+<tr><td><a href="#ch10-write">Numerals or words</a></td><td>Chapter 10</td></tr>
+<tr><td><a href="#ch11-commas">Commas</a></td><td>Chapter 11</td></tr>
+<tr><td><a href="#ch12-block">Block quotations</a></td><td>Chapter 12</td></tr>
+<tr><td><a href="#ch13-template">The Works Cited template</a></td><td>Chapter 13</td></tr>
+<tr><td><a href="#ch14-books">Citing a book</a></td><td>Chapter 14</td></tr>
+<tr><td><a href="#ch14-periodicals">Citing an article</a></td><td>Chapter 14</td></tr>
+<tr><td><a href="#ch14-other">Film, tweet, interview, website</a></td><td>Chapter 14</td></tr>
+<tr><td><a href="#app-checklist">Final checklist</a></td><td>Appendix</td></tr>
+<tr><td><a href="#app-practice">Practice: fix the citation</a></td><td>Appendix</td></tr>
+</table></div></div></details>
+
+<details class="topic" id="start-map" open><summary><h3>The whole guide on one screen</h3></summary><div class="body">
+<div class="tw"><table><tr><th>Part</th><th>Question it answers</th><th>Chapters</th></tr>
+<tr><td>I · Research and Integrity</td><td>What is MLA, how do I find and judge sources, and how do I avoid plagiarism?</td><td>1 to 3</td></tr>
+<tr><td>II · Writing the Paper</td><td>How should the paper look, how do I cite inside the text, and how do I write inclusively?</td><td>4 to 6</td></tr>
+<tr><td>III · Mechanics of Writing</td><td>How do I handle abbreviations, capitals, italics, names, numbers, punctuation, spelling and quotations?</td><td>7 to 12</td></tr>
+<tr><td>IV · Works Cited</td><td>How do I build the list at the end and format each kind of source?</td><td>13 to 14</td></tr></table></div>
+<h4>The big idea in four steps</h4>
+<ol class="flow">
+<li><b>Find and judge sources</b>Verifiable, accurate, current, peer-reviewed where possible</li>
+<li><b>Use them honestly</b>Quote, paraphrase or summarize, always with credit</li>
+<li><b>Mark each use in the text</b>(Author page), matching an entry in the list</li>
+<li class="end"><b>List every source at the end</b>Works Cited, alphabetized, built from the core elements</li></ol>
+<div class="call an"><b class="l">Analogy</b>The in-text citation is a bookmark in your essay, and the Works Cited entry is the library catalog card the bookmark points to. A bookmark with no card, or a card nobody ever bookmarked, is a broken system.</div>
+</div></details>
+<div class="nav2" data-nav="start"></div>
+</section>
+
+<section class="chapter" id="ch1" data-part="Part I · Research and Integrity" data-title="1 · What MLA Style Is">
+<header><div class="no">Chapter 1</div><h2>What MLA Style Is</h2>
+<p>What the style is for, where it comes from, and the idea behind it: every source has the same essential pieces of information.</p></header>
+
+<details class="topic" id="ch1-what" open><summary><h3>Definition and purpose</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span> MLA style is a set of guidelines, also called an editorial style, developed by the Modern Language Association for use in the humanities. This outline is accurate according to the <i>MLA Handbook</i>, 9th edition.</p>
+<ul>
+<li><b>Who uses it:</b> students and scholars since 1951.</li>
+<li><b>Basis:</b> the consensus of scholars in language, literature and other humanities fields.</li>
+<li><b>How it builds trust:</b> citations in the text point to a Works Cited list at the end, so readers can check where an idea came from.</li></ul>
+<div class="call an"><b class="l">Analogy</b>An editorial style is a house dress code for writing. No single rule is "right" in the abstract; the point is that everyone in the humanities shows up dressed the same way, so readers can focus on the argument, not on how the sources were arranged.</div>
+</div></details>
+
+<details class="topic" id="ch1-template" open><summary><h3>The template: essential elements</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span> MLA does not give a separate rule for every kind of source. It gives a template built on pieces of information that almost all sources have:</p>
+<ul>
+<li><b>Title</b></li>
+<li><b>Author</b></li>
+<li><b>Publication date</b></li></ul>
+<p>These elements let writers judge whether a source is valid, and cite every type of work uniformly. Chapter 13 expands this short list into the full set of core elements.</p>
+<div class="call an"><b class="l">Analogy</b>It is like a recipe card with the same blank lines for every dish: name, cook, date, where it was served. A soup and a cake have different ingredients, but the card layout never changes, so you always know where to look.</div>
+</div></details>
+<div class="nav2" data-nav="ch1"></div>
+</section>
+
+<section class="chapter" id="ch2" data-part="Part I · Research and Integrity" data-title="2 · Finding and Using Sources">
+<header><div class="no">Chapter 2</div><h2>Finding and Using Sources</h2>
+<p>How to explore a topic, locate sources with reference works and searches, keep a working bibliography, and judge what is worth using.</p></header>
+
+<details class="topic" id="ch2-process" open><summary><h3>The research paper as exploration and communication</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span> A research paper does two jobs.</p>
+<div class="tw"><table><tr><th>Job</th><th>What it means</th></tr>
+<tr><td>Exploration</td><td>Investigating a subject through <b>primary research</b> (first-hand investigation) and <b>secondary research</b> (examining other researchers' work).</td></tr>
+<tr><td>Communication</td><td>Presenting ideas concisely through thorough research and effective writing mechanics.</td></tr></table></div>
+<h4>Choosing a topic</h4>
+<ul>
+<li>Be specific.</li>
+<li>Consult other sources before you finalize the topic.</li>
+<li>Revise the topic if the sources demand it.</li></ul>
+<h4>Planning and drafting</h4>
+<ol class="flow">
+<li><b>Pick a specific topic</b>Check it against other sources</li>
+<li><b>Working outline</b>Rough structure that can change</li>
+<li><b>First draft</b>Get the ideas down</li>
+<li><b>Revise</b>Outlines and drafts evolve together</li>
+<li class="end"><b>Final outline and final draft</b>The best possible paper</li></ol>
+<div class="call an"><b class="l">Analogy</b>Primary research is tasting the soup yourself. Secondary research is reading other cooks' notes about the soup. A strong paper usually does both, then explains clearly what it tasted.</div>
+</div></details>
+
+<details class="topic" id="ch2-where" open><summary><h3>Where to look</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span> Use a combination of sources, but an academic library, with professional reference librarians and electronic databases, will likely be the most reliable resource. To start, use <b>reference works</b>.</p>
+<div class="call cf"><b class="l">Note</b>Reference works are meant to start your research and help you find sources. Some may never appear in your paper; they may only point you to better sources.</div>
+</div></details>
+
+<details class="topic" id="ch2-reference" open><summary><h3>Reference works</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span> Reference works help you locate information and let you evaluate many sources quickly. Many publishers release both print and electronic versions (a website, a digital file or a database).</p>
+<div class="tw"><table><tr><th>Type</th><th>What it is</th><th>Examples from the outline</th></tr>
+<tr><td>Indexes</td><td>Alphabetical subject lists used to locate material in newspapers, journals, magazines and book collections</td><td><i>The New York Times</i> article archives; <i>Readers' Guide to Periodical Literature</i>; <i>General Science Index</i>; <i>Education Index</i></td></tr>
+<tr><td>Bibliographies</td><td>Lists of related materials and publications</td><td><i>Bibliographic Index</i>; <i>MLA International Bibliography</i></td></tr>
+<tr><td>Abstract collections</td><td>Summaries of journal articles</td><td><i>Sociological Abstracts</i>; <i>Dissertation Abstracts International</i>; <i>Physics Abstracts</i>; <i>Historical Abstracts</i></td></tr>
+<tr><td>Research guides</td><td>Concise information and scholarly works on many areas of study</td><td><i>Literary Research Guide</i>; <i>Guide to Reference Books</i>; <i>Nursing Research: Methods, Critical Appraisal, and Utilization</i></td></tr>
+<tr><td>Dictionaries</td><td>Alphabetical listings from the general to the very specific</td><td>Merriam-Webster's; <i>The Oxford English Dictionary</i>; <i>The Interpreter's Dictionary of the Bible</i>; Taber's Cyclopedic Medical Dictionary; Black's Law Dictionary</td></tr>
+<tr><td>Encyclopedias</td><td>Alphabetical collections on a variety of subjects</td><td><i>The New Encyclopaedia Britannica</i>; <i>The Film Encyclopedia</i>; <i>The Visual Encyclopedia of Science</i></td></tr>
+<tr><td>Biographical sources</td><td>Information on living and deceased persons</td><td><i>Who's Who in America</i>; <i>Current Biography</i>; Merriam-Webster's Biographical Dictionary</td></tr>
+<tr><td>Atlases</td><td>Collections of maps</td><td><i>The Times Atlas of the World</i>; <i>Geographica: The Complete Illustrated Atlas of the World</i></td></tr></table></div>
+<div class="call an"><b class="l">Analogy</b>A reference work is a building directory in a mall. You do not shop in the directory; you use it to find which store has what you need.</div>
+</div></details>
+
+<details class="topic" id="ch2-search" open><summary><h3>Searching reference databases</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span> Four ways to search:</p>
+<div class="tw"><table><tr><th>Search</th><th>You enter</th><th>You get</th></tr>
+<tr><td>Author</td><td>A scholar's name</td><td>A list of titles by that author</td></tr>
+<tr><td>Title</td><td>A title, or part of one (e.g., "A Tale of Two")</td><td>The bibliographic information; partial titles recall matching works</td></tr>
+<tr><td>Subject</td><td>A phrase or term describing the topic (e.g., "horror fiction")</td><td>A list of works on it</td></tr>
+<tr><td>Boolean</td><td>Terms joined by <b>and</b>, <b>or</b>, <b>not</b></td><td>Results shaped by logic, e.g., "A Christmas Carol NOT Charles Dickens" returns titles with that name not written by Dickens</td></tr></table></div>
+<div class="call an"><b class="l">Analogy</b>Boolean operators are filters on a coffee machine. AND adds a requirement (both words must appear), OR widens the net (either word will do), and NOT removes something from the cup.</div>
+</div></details>
+
+<details class="topic" id="ch2-workbib" open><summary><h3>Working bibliographies</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span> A working bibliography is a list of sources that grows and changes as you research.</p>
+<ul>
+<li>Record <b>all</b> publication information in it, to avoid accidental plagiarism later.</li>
+<li>You may outline or arrange it however helps, to show connections between works.</li>
+<li>It includes your notes along with the publication details you will need when citing.</li>
+<li>Once you turn it into a Works Cited page, it must be <b>alphabetized and cited appropriately</b>.</li></ul>
+<div class="tw"><table><tr><th></th><th>Working bibliography</th><th>Works Cited list</th></tr>
+<tr><td>Purpose</td><td>Your private research notebook</td><td>The public record for readers</td></tr>
+<tr><td>Order</td><td>Any arrangement that helps you</td><td>Alphabetical</td></tr>
+<tr><td>Notes</td><td>Yes</td><td>No</td></tr>
+<tr><td>Format</td><td>Flexible</td><td>MLA entry format</td></tr></table></div>
+<div class="call an"><b class="l">Analogy</b>The working bibliography is a messy kitchen counter during cooking. The Works Cited page is the plated dish. Same ingredients, very different presentation.</div>
+</div></details>
+
+<details class="topic" id="ch2-eval" open><summary><h3>Evaluating sources</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span> The MLA recommends careful evaluation before you use a source. Judge it on:</p>
+<ul>
+<li><b>Verifiability</b></li>
+<li><b>Accuracy</b></li>
+<li><b>Publication date</b></li>
+<li><b>Publication status</b></li></ul>
+<p><b>Peer-reviewed articles</b> are evaluated by professionals in the field before publication, which makes them the ideal source because of the stringent process.</p>
+<h4>Internet source checklist</h4>
+<p>Confirm that the website has:</p>
+<div class="tw"><table><tr><th>Look for</th><th>Example</th></tr>
+<tr><td>An author, preferably with credentials</td><td>Gwendolyn Wright, State University</td></tr>
+<tr><td>Sponsorship by a reputable organization, as stated in its access information (e.g., .edu, .org, .gov)</td><td>The University of Colorado; the Central Intelligence Agency</td></tr>
+<tr><td>Editor information and an editorial policy</td><td>"Each contributor and article is reviewed by general editors…"</td></tr></table></div>
+<ul>
+<li>Check the sponsoring organization to make sure the page is not an advertisement.</li>
+<li>Evaluate self-published books and websites to confirm factual accuracy.</li></ul>
+<h4>Quick screening flow</h4>
+<ol class="flow">
+<li><b>Who wrote it?</b>Named author with credentials</li>
+<li><b>Who stands behind it?</b>Reputable sponsor, editors, editorial policy</li>
+<li class="dec"><b>Is it an ad or self-published?</b></li>
+<li><b>Verify the facts</b>Compare with other sources; check the date</li>
+<li class="end"><b>Use it, and record it</b>Add full details to the working bibliography</li></ol>
+<div class="call an"><b class="l">Analogy</b>Checking a source is like checking a stranger's ID before lending them your car. A name, an issuing authority and a history you can verify make it safe; a blank card does not.</div>
+</div></details>
+<div class="nav2" data-nav="ch2"></div>
+</section>
+
+<section class="chapter" id="ch3" data-part="Part I · Research and Integrity" data-title="3 · Plagiarism and Academic Integrity">
+<header><div class="no">Chapter 3</div><h2>Plagiarism and Academic Integrity</h2>
+<p>What plagiarism is, how it happens by accident, three forms to recognize, and when you do not need a citation.</p></header>
+
+<details class="topic" id="ch3-what" open><summary><h3>What plagiarism is and why it matters</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span> The MLA defines plagiarism as using someone else's work or ideas as your own. It can be intentional or unintentional, but it is always unethical.</p>
+<h4>Consequences</h4>
+<ul>
+<li>The academic penalty varies by institution.</li>
+<li>In the professional world it may cost a job and credibility.</li>
+<li>It can destroy public trust in an entire field, and it harms, financially and ethically, the people whose work was taken.</li></ul>
+</div></details>
+
+<details class="topic" id="ch3-causes" open><summary><h3>How unintentional plagiarism happens</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span> Unintentional plagiarism is often caused by:</p>
+<ul>
+<li>Not understanding the concept of plagiarism.</li>
+<li>Poor research and note-taking habits, especially when your own notes and source notes get mixed.</li>
+<li>Copying text word for word without quotation marks or proper documentation, <b>even if a citation is included</b>.</li>
+<li>Copying an author's sentence structure for the sake of grammatical accuracy.</li></ul>
+<div class="call an"><b class="l">Analogy</b>Mixed-up notes are like two keys on one ring with no labels. Months later you cannot tell which one opens your own door and which one you borrowed. Mark your own thoughts and the source's words differently from the first minute.</div>
+</div></details>
+
+<details class="topic" id="ch3-forms" open><summary><h3>Three forms of plagiarism, with fixes</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span> The outline shows three patterns, each with a plagiarized version and a proper presentation. The examples below use an invented source so you can see the pattern without a real quotation.</p>
+<h4>1. Repeating or paraphrasing wording without documentation</h4>
+<p>Invented source: <i>"The first stage of the lighthouse keeper's year, which we call the 'long dark,' begins when the supply boat stops coming."</i> (Whitcomb, <i>The Keepers</i>, p. 12)</p>
+<div class="ex no">The keeper's first stage starts when the supply boat stops arriving, which is called the "long dark."</div>
+<div class="ex ok">Whitcomb explains that a keeper's year begins its hardest stage, the "long dark," once supply boats stop arriving (12).</div>
+<p>Why the first fails: it follows the source's wording and structure and gives no credit. Why the second works: the author is named, only the key phrase is quoted, and the page is cited.</p>
+<h4>2. Using a particularly apt phrase without documentation</h4>
+<div class="ex no">When the supply boat stops, a keeper enters the long dark.</div>
+<div class="ex ok">When the supply boat stops, a keeper enters "the long dark" (Whitcomb 12).</div>
+<p>A distinctive phrase needs quotation marks <b>and</b> a citation.</p>
+<h4>3. Paraphrasing an argument or line of thinking without documentation</h4>
+<div class="ex no">Isolation is the lens through which keepers understand themselves.</div>
+<div class="ex ok">Whitcomb treats isolation as a "lens" that shapes how keepers see themselves (30). In other words, being cut off becomes the way they understand their own lives.</div>
+<p>Even when every word is yours, the <b>idea</b> is someone else's, so it needs credit. The outline's version of this fix quotes only a few key words, then restates the idea in plain language after the citation.</p>
+<h4>Which fix do I need?</h4>
+<ol class="flow">
+<li class="dec"><b>Are you using the author's exact words?</b></li>
+<li><b>If yes: quote</b>Quotation marks plus a citation</li>
+<li><b>If you are restating: paraphrase</b>Your own words and your own sentence structure</li>
+<li class="end"><b>Cite either way</b>Author and page in parentheses, matching a Works Cited entry</li></ol>
+<div class="call an"><b class="l">Analogy</b>Borrowing an idea without a citation is like walking out of a shop wearing a coat you "just picked up." Changing the buttons (swapping a few words) does not make it yours; saying where you got it does.</div>
+</div></details>
+
+<details class="topic" id="ch3-nocite" open><summary><h3>When you do not need to cite</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span> Documentation is not needed when an idea is broadly known by your readers or widely accepted by scholars (for example, historic dates or biographical information).</p>
+<div class="ex ok">William Shakespeare was an English playwright whose plays are still performed today.</div>
+<p>You also do not need to cite:</p>
+<ul>
+<li>Allusions to rhetorically common phrases (e.g., "we used the Force")</li>
+<li>Common knowledge</li>
+<li>Epigraphs</li>
+<li>Passing mentions</li></ul>
+</div></details>
+
+<details class="topic" id="ch3-other" open><summary><h3>Other integrity issues</h3></summary><div class="body">
+<ul>
+<li><b>Purchasing papers</b> is plagiarism, because the ideas are not the author's own.</li>
+<li><b>Reusing prior research and papers</b> is plagiarism, because that work has already received academic credit.</li>
+<li><b>Collaborative papers</b> require each contributor to receive credit for their work.</li></ul>
+<p><span class="tag bk">Guide</span> All three come straight from the outline.</p>
+<div class="call an"><b class="l">Analogy</b>Academic credit is like a receipt. You cannot return the same purchase for a refund twice.</div>
+</div></details>
+<div class="nav2" data-nav="ch3"></div>
+</section>
+<section class="chapter" id="ch4" data-part="Part II · Writing the Paper" data-title="4 · Paper Format">
+<header><div class="no">Chapter 4</div><h2>Paper Format</h2>
+<p>Page setup, the first page, headings, notes, and where tables, illustrations and lists go.</p></header>
+
+<details class="topic" id="ch4-layout" open><summary><h3>Page setup</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span> Defaults for an MLA research paper:</p>
+<div class="tw"><table><tr><th>Element</th><th>Rule</th></tr>
+<tr><td>Paper</td><td>Standard 8.5 × 11-inch, printed on one side</td></tr>
+<tr><td>Spacing</td><td>Double-space the whole paper, including the title</td></tr>
+<tr><td>Font</td><td>12-point, consistent and legible typeface</td></tr>
+<tr><td>Alignment and margins</td><td>Justify left; all margins one inch</td></tr>
+<tr><td>Title page</td><td>Do not create one</td></tr>
+<tr><td>Header</td><td>Last name and page number, upper right corner, one-half inch from the top and flush with the right margin</td></tr></table></div>
+<div class="call an"><b class="l">Analogy</b>Think of the format as a uniform. Double spacing, one-inch margins and a plain 12-point font are the plain white shirt every competitor wears, so judges look at the performance, not the outfit.</div>
+</div></details>
+
+<details class="topic" id="ch4-firstpage" open><summary><h3>The first page, step by step</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span> There is no title page. Your identifying information goes at the top of page one.</p>
+<ol class="flow">
+<li><b>Header</b>Last name and page number, upper right</li>
+<li><b>Your name</b>Double-spaced line</li>
+<li><b>Instructor's name</b>Next line</li>
+<li><b>Course number</b>Next line</li>
+<li><b>Date</b>Next line</li>
+<li><b>Title</b>Centered, with one line separating it from the text</li>
+<li class="end"><b>Begin the paper</b>Same double spacing as everything else</li></ol>
+<p>The title is centered and double-spaced, with no special styling.</p>
+</div></details>
+
+<details class="topic" id="ch4-headings" open><summary><h3>Headings and subheadings</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span></p>
+<ul>
+<li>Keep internal headings and subheadings consistent.</li>
+<li>Headings are left-justified and not indented.</li>
+<li>Do not include heading levels if there is only one instance of that level.</li></ul>
+<div class="call an"><b class="l">Analogy</b>Headings are like outline numbers: you never write "1." without a "2." beneath the same parent. One lonely subheading is a staircase with a single step.</div>
+</div></details>
+
+<details class="topic" id="ch4-inserts" open><summary><h3>Tables, illustrations and lists</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span> Place tables, illustrations and lists in the text, as close to the textual references as possible.</p>
+<h4>Lists</h4>
+<ul>
+<li>Integrate lists into the text as often as possible.</li>
+<li>If not, a vertical list may be written as complete sentences with standard punctuation, bulleted with no punctuation, or separated by semicolons and concluded with a period.</li></ul>
+</div></details>
+
+<details class="topic" id="ch4-notes" open><summary><h3>Endnotes</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span> Endnotes avoid long explanatory notes in the body. They go on a separate page before the Works Cited list.</p>
+<div class="tw"><table><tr><th>Element</th><th>Rule</th></tr>
+<tr><td>Page title</td><td><b>Notes</b>, centered; do not bold, italicize or underline. Use <b>Note</b> if there is only one</td></tr>
+<tr><td>Spacing</td><td>Double-spaced</td></tr>
+<tr><td>Numbers</td><td>Consecutive Arabic numerals that match the notation in the text</td></tr>
+<tr><td>Punctuation</td><td>A period and a space after each number</td></tr>
+<tr><td>Indent</td><td>First line indented five spaces; later lines flush with the left margin</td></tr></table></div>
+<h4>Order of the end pages</h4>
+<ol class="flow">
+<li><b>Body of the paper</b></li>
+<li><b>Notes</b>New page, if you have any</li>
+<li class="end"><b>Works Cited</b>New page, after the notes</li></ol>
+</div></details>
+<div class="nav2" data-nav="ch4"></div>
+</section>
+
+<section class="chapter" id="ch5" data-part="Part II · Writing the Paper" data-title="5 · Citing Sources in Text">
+<header><div class="no">Chapter 5</div><h2>Citing Sources in Text</h2>
+<p>The parenthetical citation: what goes in the parentheses, and what to do with unusual cases.</p></header>
+
+<details class="topic" id="ch5-basics" open><summary><h3>The basic rule</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span> Quoting and paraphrasing are used to refer to the works of others. Every time you do either:</p>
+<ul>
+<li>Keep quotations short and to the point, and only use them when necessary.</li>
+<li>Give the author's name (or the title of the work) and the page, paragraph or line number, in a parenthetical citation.</li>
+<li>Give full information for the work in the Works Cited list, and make every in-text reference match it.</li></ul>
+<h4>Three patterns</h4>
+<div class="tw"><table><tr><th>Situation</th><th>Pattern</th><th>Example (invented)</th></tr>
+<tr><td>Author quoted but <b>not named</b> in your sentence</td><td>… “quote” (Author page).</td><td>The keepers feared the winter most, since “the boat would not return until March” (Whitcomb 14).</td></tr>
+<tr><td>Author <b>named</b> in your sentence, with a quote</td><td>Author … “quote” (page).</td><td>Whitcomb notes that the keepers kept time by “the rhythm of the lamp” (22).</td></tr>
+<tr><td>Author named, paraphrase, no quote</td><td>Author … idea (page).</td><td>Whitcomb argues that routine protected the keepers from despair (22).</td></tr></table></div>
+<p>The sentence's closing period goes after the parenthetical citation. When the author is already named in your sentence, only the page number appears.</p>
+<h4>Which pattern do I use?</h4>
+<ol class="flow">
+<li class="dec"><b>Is the author named in your own sentence?</b></li>
+<li><b>If yes</b>Put only the page in parentheses: (22)</li>
+<li><b>If no</b>Put author and page: (Whitcomb 22), no comma between them</li>
+<li class="end"><b>Check the Works Cited list</b>The first word of the entry should match the name in the parentheses</li></ol>
+<div class="call an"><b class="l">Analogy</b>The parenthetical is a street address. The Works Cited list is the city map. The first word of the parentheses (the author's last name) is the street name you look up on the map, and the page is the house number.</div>
+</div></details>
+
+<details class="topic" id="ch5-special" open><summary><h3>Special cases</h3></summary><div class="body">
+<h4>No author</h4>
+<p><span class="tag bk">Guide</span> Use the title in place of the author's name. If the title is longer than a noun phrase, shorten it to the initial noun and any preceding adjectives, leaving out initial articles. If the title does not begin with a noun phrase, use the first word.</p>
+<div class="ex ok">Abbreviate <i>In the Name of Salome</i> as <i>Name</i>: (Name 3)
+Abbreviate <i>Natural Supernaturalism: Tradition and Revolution in Romantic Literature</i> as <i>Natural Supernaturalism</i>: (Natural Supernaturalism 390)</div>
+<h4>Corporate author</h4>
+<p>Cite the corporate identity as the author (for example a university or government agency), with its abbreviated form where needed: (Natl. Center for Education Statistics 2).</p>
+<h4>No page numbers</h4>
+<p>If a work has no pagination (some websites, films, broadcasts), refer to the work in your sentence, or cite the name of the work alone.</p>
+<div class="ex ok">Francis Ford Coppola's <i>Apocalypse Now</i> explores themes of alienation and "the other," particularly in Kurtz's final words of "the horror; the horror."
+Kurtz's "horror" during the climax reinforces themes of alienation (<i>Apocalypse Now</i>).</div>
+<h4>Other identifying information</h4>
+<ul>
+<li>If the work has other numbering (a numbered paragraph, a novel's chapter, a play's act), include the abbreviation before the number: (Chan, par. 41).</li>
+<li>To add a part reference along with a page number, use a semicolon after the page: (Miller 9; act 1) or (185; ch. 13, sec. 2).</li>
+<li>Many medieval and ancient Greek and Roman works are cited by page number followed by part number. Example: "1453a15–16" means page 1453, left-hand column (a), lines 15–16.</li></ul>
+<h4>Whole work</h4>
+<p>If you refer to an entire work, do not give page numbers. The work must still be in the Works Cited list.</p>
+<div class="ex ok">The concept of the monomyth as detailed in <i>The Hero with a Thousand Faces</i> functions as a guide for comparative studies in mythology.</div>
+<div class="flowcap">Quick test: no page numbers → name the work in your sentence, or put its title in the parentheses.</div>
+</div></details>
+
+<details class="topic" id="ch5-multi" open><summary><h3>Multiple sources, repeated authors and indirect quotes</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span></p>
+<div class="tw"><table><tr><th>Situation</th><th>What to do</th><th>Example</th></tr>
+<tr><td>Several sources in one citation</td><td>Separate with semicolons</td><td>(Baron 194; Jacobs 55)</td></tr>
+<tr><td>Several places in one source</td><td>Separate page numbers with commas</td><td>(Baron 194, 200)</td></tr>
+<tr><td>Several works by the same author</td><td>Add the title (shortened) to the citation</td><td>(King, <i>On Writing</i> 101)</td></tr>
+<tr><td>Two works by the same author in one citation</td><td>Separate the titles with <i>and</i>; with three or more, use commas and <i>and</i></td><td>(Gluck, "Ersatz Thought" and "For")<br>(Gluck, "Ersatz Thought," "For," and <i>Foreword</i>)</td></tr>
+<tr><td>Two authors with the same last name</td><td>Add the first initial</td><td>(P. Wright 145)</td></tr>
+<tr><td>Altered quotation</td><td>Separate the explanation from the citation with a semicolon</td><td>(Baron 194; my emphasis)<br>(29; 1st ellipsis in original)</td></tr>
+<tr><td>Non-English source</td><td>Give the translation, then the sources of both versions separated by semicolons</td><td>…“una selva oscura” (“a dark wood”; 1.2; Ciardi 28)</td></tr>
+<tr><td>Indirect source (quoted by someone else)</td><td>Use <i>qtd. in</i></td><td>…“an age of despair” (qtd. in Abrams 328)</td></tr>
+<tr><td>Citation falls with other parenthetical content</td><td>Put the more relevant one first; enclose the second in square brackets</td><td>No example in the outline</td></tr></table></div>
+<div class="call cf"><b class="l"><span class="tag chk">Check</span> Last row</b>The outline states the bracket rule but gives no example. Ask your instructor or the Handbook how to lay it out before using it.</div>
+<h4>Match everything</h4>
+<p>All parenthetical references must match the corresponding information in your Works Cited list.</p>
+<div class="call an"><b class="l">Analogy</b><i>qtd. in</i> is a forwarding address on an envelope. You did not read the original letter; someone passed it along, so you name the person who delivered it to you.</div>
+</div></details>
+<div class="nav2" data-nav="ch5"></div>
+</section>
+
+<section class="chapter" id="ch6" data-part="Part II · Writing the Paper" data-title="6 · Inclusive Language">
+<header><div class="no">Chapter 6</div><h2>Inclusive Language</h2>
+<p>Choosing words that reach and respect a varied audience. The outline says context and audience should be considered in every language choice.</p></header>
+
+<details class="topic" id="ch6-relevance" open><summary><h3>Relevance</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span> Make sure references to identity are relevant or necessary for context. Ask:</p>
+<ul>
+<li>Does the audience need to know this person's gender?</li>
+<li>Do they need to know their religious background?</li>
+<li>Does this description make the subject appear outside "normal" assumptions, and is that necessary?</li></ul>
+<div class="call an"><b class="l">Analogy</b>Mentioning a detail about someone's identity is like adding a spice. If the dish does not need it, it only changes the taste.</div>
+</div></details>
+
+<details class="topic" id="ch6-gender" open><summary><h3>Gender-specific language and pronouns</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span></p>
+<ul>
+<li>Use gender-neutral language as often as possible to avoid excluding readers (<i>mankind</i> → <i>humankind</i>).</li>
+<li>Avoid gendered terms for populations or occupations unless relevant (<i>policeman</i> → <i>police officer</i>).</li>
+<li>Minimize pronouns that refer to gender or sex unless they are relevant to the research.</li>
+<li><i>They/their</i> can refer to an individual. Using both female and male pronouns, or alternating them, is acceptable, but removing gendered pronouns is preferable unless relevant.</li>
+<li>Do not assume pronouns. Use <i>they/their</i> if the preferred pronouns are unknown.</li>
+<li>Do not assume your audience's identity. Use <i>we/our</i> sparingly, since it assumes readers identify with the writer.</li></ul>
+<div class="call cf"><b class="l"><span class="tag chk">Check</span> Latinx</b>The outline suggests <i>Latinx</i> in place of <i>Latino or Latina</i>. Preferences differ among communities, so follow the person's or group's own term, as the outline itself advises under "Styling."</div>
+</div></details>
+
+<details class="topic" id="ch6-people" open><summary><h3>People-first and identity-first language</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span></p>
+<div class="tw"><table><tr><th>Approach</th><th>What it means</th><th>Examples</th></tr>
+<tr><td>People-first</td><td>Choose terms that do not judge or define a subject by one aspect of their experience</td><td>a person with vision loss; a person on parole</td></tr>
+<tr><td>Identity-first</td><td>Use when the identity itself is the focus, or the group prefers it</td><td>A Gay-Straight Alliance prefers identity-first language in its own name</td></tr></table></div>
+<ul>
+<li>Do not use language that implies feeling or evokes images about an identity. A person is not "suffering from" or "afflicted with" a disability.</li></ul>
+</div></details>
+
+<details class="topic" id="ch6-styling" open><summary><h3>Styling within text</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span></p>
+<ul>
+<li>Do not use styling that undermines the identity of a group or person, such as quotation marks or italics around an identity: use <i>black</i>, not "black."</li>
+<li>Capitalize appropriately. If you are unsure, consult a community member or a dictionary.</li>
+<li><i>black</i>, <i>Black</i> and <i>African American</i> are often used interchangeably, but writers should confirm and use the preferred term.</li></ul>
+<div class="call an"><b class="l">Analogy</b>Scare quotes around someone's identity are like air quotes when saying a person's name. They signal doubt about something that is not yours to doubt.</div>
+</div></details>
+<div class="nav2" data-nav="ch6"></div>
+</section>
+<section class="chapter" id="ch7" data-part="Part III · Mechanics of Writing" data-title="7 · Abbreviations and Acronyms">
+<header><div class="no">Chapter 7</div><h2>Abbreviations and Acronyms</h2>
+<p>MLA style stresses clarity through consistency. These two topics cover shortened forms: where abbreviations are allowed, and how acronyms are introduced.</p></header>
+
+<details class="topic" id="ch7-abbr" open><summary><h3>Abbreviations</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span> Use abbreviations in the Works Cited list and in tables. Do not abbreviate within the text of a research paper, except inside parentheses.</p>
+<ul>
+<li>Do not begin a sentence with a lowercase abbreviation.</li>
+<li>Common abbreviations such as <i>etc.</i>, <i>e.g.</i> and <i>i.e.</i> belong only in parentheses. In running text write <i>and so forth</i>, <i>for example</i>, <i>that is</i>.</li>
+<li>Most abbreviations ending in lowercase letters take a period: <i>ch., dept., ed., no., p., par., rev., sec., trans.</i></li>
+<li>In text, spell out the names of countries, states, counties, provinces, territories, bodies of water and mountains.</li>
+<li>Use two-letter postal codes for US states and Canadian provinces in references only (e.g., NC, PQ).</li>
+<li>Initials take a period and a single space after each letter: J. S. Bach, F. Paul Wilson, C. S. Lewis, Charles L. Grant.</li></ul>
+<div class="tw"><table><tr><th>Where</th><th>Abbreviate?</th></tr>
+<tr><td>Running text</td><td>No (except inside parentheses)</td></tr>
+<tr><td>Parentheses</td><td>Yes</td></tr>
+<tr><td>Works Cited list</td><td>Yes</td></tr>
+<tr><td>Tables</td><td>Yes</td></tr></table></div>
+<div class="call an"><b class="l">Analogy</b>Abbreviations are shorthand in a notebook. They are fine in your margins and footnotes, but you would not use them in a letter to a stranger.</div>
+</div></details>
+
+<details class="topic" id="ch7-acr" open><summary><h3>Acronyms</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span></p>
+<ul>
+<li>No periods after the letters and no spaces between them.</li>
+<li>If an acronym is commonly used as a word, it needs no explanation (IQ, FBI, ESP).</li>
+<li>Write a term out fully the first time, then use the acronym: National Institutes of Health (NIH).</li>
+<li>If the acronym will be unfamiliar to your readers, use an expanded abbreviation instead. For MLA itself, write <i>Mod. Lang. Assn.</i></li>
+<li>Plural acronyms take no apostrophe: <i>DVDs</i>.</li></ul>
+<h4>Using an acronym</h4>
+<ol class="flow">
+<li class="dec"><b>Is it commonly used as a word?</b></li>
+<li><b>If yes</b>Use it directly: IQ, FBI</li>
+<li><b>If no</b>Write the full term first, with the acronym in parentheses</li>
+<li class="end"><b>After that</b>Acronym only, no apostrophe in plurals</li></ol>
+</div></details>
+<div class="nav2" data-nav="ch7"></div>
+</section>
+
+<section class="chapter" id="ch8" data-part="Part III · Mechanics of Writing" data-title="8 · Capitalization, Italics and Titles">
+<header><div class="no">Chapter 8</div><h2>Capitalization, Italics and Titles of Works</h2>
+<p>When to capitalize, when to italicize, and how to treat titles of works, which is the rule most often tested.</p></header>
+
+<details class="topic" id="ch8-cap" open><summary><h3>Capitalization: title case and sentence case</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span></p>
+<div class="tw"><table><tr><th>Style</th><th>Capitalize</th><th>Use for</th></tr>
+<tr><td>Title case</td><td>First word, last word and principal words in titles and subtitles, including words after a hyphen in compound terms</td><td>Titles of books and articles cited in text and in references; major headings in your paper</td></tr>
+<tr><td>Sentence case</td><td>First word, first word after a colon, and proper nouns</td><td>Titles of most non-English works; lower-level subheadings in a paper</td></tr></table></div>
+<p>Do not capitalize these in title case, unless they begin a title or follow a colon:</p>
+<ul>
+<li><b>Articles:</b> a, an, the</li>
+<li><b>Prepositions:</b> against, between, in, of, to</li>
+<li><b>Coordinating conjunctions:</b> and, but, for, nor, or, so, yet</li>
+<li><b>The infinitive</b> <i>to</i></li></ul>
+<div class="call an"><b class="l">Analogy</b>Title case is a dress code: nouns, verbs, adjectives and adverbs wear a capital, while the little connecting words stay casual in lowercase, except at the front door (first word) and exit (last word).</div>
+</div></details>
+
+<details class="topic" id="ch8-ital" open><summary><h3>Italics</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span></p>
+<ul>
+<li>Use italics, not underlining or bold. Italic type must be legible and contrast clearly with regular type.</li>
+<li><b>Foreign words</b> in English text are italicized, unless they are common abbreviations or already part of English (<i>et al.</i>, <i>etc.</i>, genre, <i>e.g.</i>, cliché).
+<div class="ex ok">A <i>siesta</i>, a midafternoon nap, is common in Spanish cultures.</div></li>
+<li><b>Words and letters referred to as words</b> are italicized.
+<div class="ex ok">Although the French word <i>fiancé</i> has been adopted into English, the <i>e</i> often appears without an accent.</div></li>
+<li><b>Do not use italics for emphasis</b> unless instructed to.</li>
+<li><b>Italicize titles of major works:</b> books, plays, movies, art, poems published as books, websites and databases.</li></ul>
+</div></details>
+
+<details class="topic" id="ch8-titles" open><summary><h3>Titles of works: italics or quotation marks?</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span> In a title, capitalize the first word, the final word and all principal words (nouns, pronouns, subordinating conjunctions, verbs, adverbs and adjectives).</p>
+<div class="ex ok">The Little Prince · One Flew Over the Cuckoo's Nest · To Kill a Mockingbird</div>
+<p>Do not capitalize articles, prepositions, coordinating conjunctions or the infinitive <i>to</i>, unless they start a subtitle. For non-English titles capitalize the first word and every word normally capitalized in that language.</p>
+<div class="tw"><table><tr><th>Style</th><th>Use for</th><th>Examples</th></tr>
+<tr><td><b>Italics</b> (independent works)</td><td>Book; play; collection of essays, stories or poems; periodical; TV series; website; database</td><td><i>A Tale of Two Cities</i>; <i>The Economist</i>; <i>Dickinson Electronic Archives</i></td></tr>
+<tr><td><b>"Quotation marks"</b> (parts of larger works)</td><td>Article, essay, chapter, story, poem, TV episode, posting on a website, song on an album</td><td>"The Shoemaker" from Dickens's <i>A Tale of Two Cities</i></td></tr>
+<tr><td><b>Plain type</b></td><td>Scriptural writings; political documents; conferences, workshops and courses</td><td>the Bible; the Constitution</td></tr></table></div>
+<h4>Special cases</h4>
+<ul>
+<li><b>A title inside a title:</b> italicize or use quotation marks as it would normally appear. Journal article: "<i>A Tale of Two Cities</i> and Social Injustice in the Victorian Era." Essay about a poem: "Emotions after Hearing 'Crossing Brooklyn Ferry.'"</li>
+<li><b>Scriptural writings</b> are italicized only if you cite an individually published edition, which you cite like any other book (<i>The Bible: The Authorized King James Version</i>).</li>
+<li><b>Untitled poem or short message:</b> use the first line exactly as it appears. Example: the tweet "Potatoes wish they could be our fries when they grow up" by Wendy's (@wendys).</li>
+<li><b>Often-used titles:</b> you may shorten them after the first mention: <i>Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb</i> → <i>Dr. Strangelove</i>.</li>
+<li><b>Odd styling in a title</b> (serial commas, question marks, exclamation points, colons): follow the title's or publisher's own style.</li></ul>
+<h4>Italics or quotation marks?</h4>
+<ol class="flow">
+<li class="dec"><b>Is the work standalone, or part of something larger?</b></li>
+<li><b>Standalone</b>Book, play, film, TV series, periodical, website, album: italics</li>
+<li><b>Part of something larger</b>Article, chapter, poem, episode, song: quotation marks</li>
+<li class="end"><b>Scripture, laws, conferences, courses</b>Plain type, no marks</li></ol>
+<div class="call an"><b class="l">Analogy</b>Italics are for the whole house, quotation marks for a room inside it. The book gets italics; the chapter in that book is a room, so it gets quotation marks.</div>
+</div></details>
+<div class="nav2" data-nav="ch8"></div>
+</section>
+
+<section class="chapter" id="ch9" data-part="Part III · Mechanics of Writing" data-title="9 · Names">
+<header><div class="no">Chapter 9</div><h2>Names</h2>
+<p>How to introduce and shorten people's names, and the conventions for names from other languages.</p></header>
+
+<details class="topic" id="ch9-general" open><summary><h3>General rules</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span></p>
+<ul>
+<li>On first mention give the full name, including all hyphenations and generational suffixes. After that, the surname alone.
+<div class="ex ok">Ernest Hemingway's famously sparse prose ushered in a new wave of American literature. Hemingway himself often discussed his writing style with critics and admirers alike.</div></li>
+<li>Do not use formal titles such as Miss, Mrs. or Dr.</li>
+<li>Simplified names of famous authors and pseudonyms are acceptable: <i>Petrarch</i> for Francesco Petrarca. Cite Mark Twain as Twain, not Samuel Clemens.</li>
+<li>For fictional characters, use their names as the work uses them, including formal titles (Miss Havisham, Dr. Faustus).</li>
+<li>Capitalize names of organizations, groups, cultural movements and literary periods, but not initial articles or generic terms like <i>movement</i> or <i>school</i>: the Stuart Restoration, Art Deco architecture, Postmodernism.</li></ul>
+</div></details>
+
+<details class="topic" id="ch9-foreign" open><summary><h3>Names in other languages</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span> Write and capitalize names in other languages according to that language's conventions.</p>
+<div class="tw"><table><tr><th>Language</th><th>Rules</th><th>Examples</th></tr>
+<tr><td>Spanish</td><td>Names often have multiple surnames and prepositions. Do not capitalize <i>de</i>, and do not use it alone before a surname. <i>del</i> may be capitalized in some contexts. In text use the name the author is best known by. In Works Cited, alphabetize by surname</td><td>Miguel de Cervantes Saavedra → <b>Cervantes</b> in text; <b>Cervantes Saavedra, Miguel de</b> in the list; <b>Garcia Marquez, Gabriel</b></td></tr>
+<tr><td>Italian</td><td>Surname prepositions (da, de, del, della, di, d'), which may be capitalized and used with the surname. Alphabetize by the author's preferred surname</td><td>Andrea De Carlo → <b>De Carlo</b>; list as <b>De Carlo, Andrea</b></td></tr>
+<tr><td>German</td><td>Usually written by English conventions. <i>von</i> is generally not capitalized or used alone, though it sometimes is in English contexts. Alphabetize an umlaut as if followed by e</td><td>The Von Trapp family; Adam Müller → alphabetized as <b>Mueller</b></td></tr>
+<tr><td>French</td><td>Keep French conventions with a few English adaptations. <i>de</i> preceded by a first name or title is not used alone with the surname. Keep <i>de</i> if the surname is one syllable. Keep <i>d'</i> before a vowel. <i>du</i> and <i>des</i> always capitalized and used with the surname. Keep all hyphens</td><td>Honoré de Balzac → <b>Balzac</b>; Jean-Paul Sartre</td></tr>
+<tr><td>Latin</td><td>Use the most commonly accepted form, not the long form. Roman men: given, clan and family names, usually known by clan name or surname. Roman women: feminine clan name plus a family name from the father's side</td><td>Gaius Julius Caesar → <b>Julius Caesar</b>; Annia Galeria Faustina Minor → <b>Faustina the Younger</b></td></tr></table></div>
+<div class="call an"><b class="l">Analogy</b>A name is a street address written in a different postal system. You do not rewrite it into yours; you learn where the house number goes in theirs.</div>
+</div></details>
+<div class="nav2" data-nav="ch9"></div>
+</section>
+
+<section class="chapter" id="ch10" data-part="Part III · Mechanics of Writing" data-title="10 · Numbers">
+<header><div class="no">Chapter 10</div><h2>Numbers</h2>
+<p>When to write numbers out, when to use numerals, and how to write ranges, dates and times.</p></header>
+
+<details class="topic" id="ch10-write" open><summary><h3>Words or numerals?</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span></p>
+<ul>
+<li>Numbers that <b>can be written in one or two words</b> are spelled out: one, five, twenty-one, one hundred, eighteen hundred. Numbers that cannot are written as numerals: 625, 1976.</li>
+<li>Plurals: add <i>s</i> to the numeral, or treat a written number like a noun: ones, fives, twenties, 100s, 1800s.</li>
+<li>With recurrent numeric, statistical or scientific data, use numerals with units of measurement, and for ratios and fractions.</li>
+<li>A percentage or quantity that can be written in fewer than three words is spelled out. If it needs more, use numerals with symbols: fifteen thousand euros, 38.25%. <b>Never</b> use symbols with written numbers.</li>
+<li>For a numbered series use numerals unless the number is traditionally spelled out: page 300, number two pencil.</li>
+<li>Do not begin a sentence with a numeral. (Good: Seventeen seventy-six is an important date. Better: An important date in American history is 1776.)</li>
+<li>Do not mix numerals with written numbers: <i>Only 10 of the 125 cats were Siamese</i>, not <i>ten of the 125</i>.</li>
+<li>In titles of works, write numbers out unless they appear before an abbreviation: <i>A Legend of the 20th c.</i></li></ul>
+<h4>Choosing the form</h4>
+<ol class="flow">
+<li class="dec"><b>Does it start a sentence?</b></li>
+<li><b>Yes</b>Rephrase, or spell it out</li>
+<li class="dec"><b>Can it be written in one or two words?</b></li>
+<li><b>Yes: words. No: numerals.</b></li>
+<li class="end"><b>Same quantity group in the same form</b>Do not mix 10 and "ten" side by side</li></ol>
+<div class="call an"><b class="l">Analogy</b>The one-or-two-words rule is a price tag test: if the number fits on a small tag in words (<i>twenty-one</i>), spell it out. If it would need a banner (<i>six hundred twenty-five</i>), switch to digits.</div>
+</div></details>
+
+<details class="topic" id="ch10-special" open><summary><h3>Hyphens, decades, times and ranges</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span></p>
+<div class="tw"><table><tr><th>Topic</th><th>Rule</th><th>Example</th></tr>
+<tr><td>Compound numbers</td><td>Hyphenate twenty-one through ninety-nine, compounds with a number first, and the written form of fractions</td><td>twenty-one; two-way street</td></tr>
+<tr><td>Decades</td><td>Words or numerals, as long as you stay consistent</td><td>the 1980s or the eighties</td></tr>
+<tr><td>Centuries</td><td>Write in lowercase letters</td><td>the nineteenth century</td></tr>
+<tr><td>Times of day</td><td>Numerals, unless quarter or half hours or followed by <i>o'clock</i></td><td>5:45; three o'clock</td></tr>
+<tr><td>Ranges, small numbers</td><td>Give the full range for numbers up to ninety-nine, Roman numerals, alphanumerics and years 1 through 999 CE</td><td>21–23; xii–xiv</td></tr>
+<tr><td>Ranges, large numbers</td><td>Use the last two digits of the second number when the first two digits are the same, including years 1000 CE or later</td><td>1980–91; 1798–1819</td></tr></table></div>
+</div></details>
+<div class="nav2" data-nav="ch10"></div>
+</section>
+<section class="chapter" id="ch11" data-part="Part III · Mechanics of Writing" data-title="11 · Punctuation">
+<header><div class="no">Chapter 11</div><h2>Punctuation</h2>
+<p>Accurate punctuation groups words into coherent phrases and clarifies sentence structure. Marks are grouped by what they do.</p></header>
+
+<details class="topic" id="ch11-commas" open><summary><h3>Commas</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span> Commas create continuity. Use them:</p>
+<div class="tw"><table><tr><th>When</th><th>Example</th></tr>
+<tr><td>Joining independent clauses (before the conjunction)</td><td>One party introduces a bill, and the other party tells them why they are wrong.</td></tr>
+<tr><td>Between adjectives that modify the same noun</td><td>Lionel Fenn is a brilliant, underrated writer.</td></tr>
+<tr><td>Setting off a brief aside (use dashes or parentheses for longer ones)</td><td>The play was, I'm sorry to say, as bad as the critics said it would be.</td></tr>
+<tr><td>After long introductory phrases or clauses</td><td>While the use of hydrocarbons in manufacturing is well recognized, their use in other fields may come as a surprise.</td></tr>
+<tr><td>Setting off alternative or contrasting phrases</td><td>…it was the mother-in-law's third cousin, not the butler, who did it.</td></tr>
+<tr><td>In a series (the outline's example uses the serial, or Oxford, comma)</td><td>…debated by writers, scholars, and journalists for decades.</td></tr>
+<tr><td>In month/day/year dates, and after a month-year or season-year; not in day/month/year</td><td>June 16, 1904; spring 2022; 16 June 1904</td></tr>
+<tr><td>In place-names</td><td>Nederland, Colorado</td></tr>
+<tr><td>Setting off nonrestrictive clauses (who, whom, whose, which, that)</td><td>Kathryn, who works as a rodeo clown, is also a prima ballerina.</td></tr>
+<tr><td>After a short introductory clause (optional; stay consistent)</td><td>Every winter, deciduous trees go dormant.</td></tr>
+<tr><td>Around <i>therefore, of course, perhaps, indeed</i> (optional when not joining two independent clauses)</td><td>Whitman was indeed born in New York.</td></tr></table></div>
+<div class="call cf"><b class="l"><span class="tag chk">Check</span> Typo in the source</b>The outline's date example reads "June 16, 1094". Bloomsday is 16 June <b>1904</b>, so I wrote it correctly above.</div>
+<div class="call an"><b class="l">Analogy</b>A comma is a breath mark in a speech. Too few and the listener runs out of air; too many and they lose the thread. Place one where a natural pause helps the meaning.</div>
+</div></details>
+
+<details class="topic" id="ch11-semi" open><summary><h3>Semicolons and colons</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span></p>
+<h4>Semicolon: a link</h4>
+<ul>
+<li>Between independent clauses not joined by a conjunction: <i>The manuscript is flawed beyond belief; still, Jack thinks he can rewrite it before the deadline.</i></li>
+<li>Between items in a series when the items contain commas: <i>…Uncle Frank, the henpecked husband; Aunt Matilda, the know-it-all; Cousin Pete, the bore; and me.</i></li></ul>
+<h4>Colon: many uses</h4>
+<div class="tw"><table><tr><th>Use</th><th>Note</th></tr>
+<tr><td>Before a second part that elaborates the first</td><td>—</td></tr>
+<tr><td>To introduce a list</td><td>There were three unusual books on the reading list: <i>Infinite</i>, <i>Long Night of the Moon</i> and <i>Kachina</i>.</td></tr>
+<tr><td>To introduce a rule or principle</td><td>Use a capital letter after the colon: …one hard, fast rule for success: A writer writes.</td></tr>
+<tr><td>To introduce a quotation independent of the sentence itself</td><td>The quotation begins after the colon in its own sentence.</td></tr></table></div>
+<div class="call an"><b class="l">Analogy</b>A semicolon is a hinge: both doors (clauses) are real doors that can stand alone. A colon is an arrow pointing to what comes next.</div>
+</div></details>
+
+<details class="topic" id="ch11-hyphen" open><summary><h3>Hyphens</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span> Hyphens connect terms and phrases.</p>
+<div class="tw"><table><tr><th>Rule</th><th>Examples</th></tr>
+<tr><td>Hyphenate a compound adjective before a noun (often adverb + noun)</td><td>well-dressed businessman; off-campus housing; on-site laundry; better-informed citizens</td></tr>
+<tr><td>Do not hyphenate when the compound follows the noun</td><td>The apartment was off campus.</td></tr>
+<tr><td>Do not hyphenate adverbs ending in <i>-ly</i>, or with <i>too, very, much</i></td><td>nicely written paper; much hated politician; a too aggressive comedian</td></tr>
+<tr><td>Hyphenate ages and time periods unless pluralized</td><td>three-year-old shih tzu; three years old</td></tr>
+<tr><td>Hyphenate when an adjective modifies a compound adjective</td><td>late-fifteenth-century dogs</td></tr>
+<tr><td>Hyphenate compound adjectives formed from a number</td><td>twenty-year mortgage; ten-day fast; sixteen-week semester</td></tr>
+<tr><td>Hyphenate written compound numbers 21 to 99</td><td>twenty-one … ninety-nine</td></tr>
+<tr><td>Hyphenate nouns equal to one another</td><td>writer-editor; singer-songwriter</td></tr>
+<tr><td>Do not hyphenate noun groups where the first noun is a modifier</td><td>dog lover; soccer player; horror writer</td></tr>
+<tr><td>Do not hyphenate most prefixes, except to clarify spelling or before a capital letter</td><td>postwar, multilingual, overdraft; but Pseudo-Elizabethan, post-World War I, post-traumatic, de-icing, re-sign (to sign again)</td></tr></table></div>
+<h4>Should I hyphenate?</h4>
+<ol class="flow">
+<li class="dec"><b>Does the compound come before the noun it modifies?</b></li>
+<li><b>If it comes after</b>No hyphen: the apartment was off campus</li>
+<li class="dec"><b>Does the first word end in -ly, or is it too, very, much?</b></li>
+<li><b>If so</b>No hyphen</li>
+<li class="end"><b>Otherwise</b>Hyphenate: well-dressed businessman</li></ol>
+<div class="call an"><b class="l">Analogy</b>A hyphen is a clip that holds two words together so they act as one adjective. If the words are not working as a unit before the noun, there is nothing to clip.</div>
+</div></details>
+
+<details class="topic" id="ch11-apos" open><summary><h3>Apostrophes</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span> Apostrophes show possession or create contractions.</p>
+<div class="tw"><table><tr><th>Case</th><th>Rule</th><th>Example</th></tr>
+<tr><td>Singular noun</td><td>Add <i>'s</i></td><td>the guitar's strings; the town's charter</td></tr>
+<tr><td>Plural noun</td><td>Add <i>'</i> after the s</td><td>the teachers' books; the scouts' campfires</td></tr>
+<tr><td>Singular nouns in a series</td><td>Single <i>'s</i> after the last</td><td>Billy, Tommy, and Linda's dog; Smith and Southworth's book</td></tr>
+<tr><td>Plural proper noun</td><td>Add <i>'</i> after the s</td><td>the Kennedys' complex; the Vanderbilts' enterprises</td></tr>
+<tr><td>Plural of letters</td><td>Add <i>'s</i></td><td>straight A's; catch some z's</td></tr>
+<tr><td>Plural of abbreviations or numbers</td><td>No apostrophe</td><td>DVDs; 1700s; MP3s; 7s</td></tr>
+<tr><td>Possessive <i>its</i></td><td>No apostrophe (<i>it's</i> means <i>it is</i>)</td><td>My manuscript has a mind of its own.</td></tr></table></div>
+<p>Contractions (can't, aren't, wouldn't) are seldom used in academic writing.</p>
+<div class="call cf"><b class="l"><span class="tag chk">Check</span> Possessive of a name ending in s</b>The outline says to add <i>'s</i> to singular nouns, yet its own spelling example writes "Dickens' colorless world." Following the rule as stated, write <b>Dickens's</b>.</div>
+</div></details>
+
+<details class="topic" id="ch11-dash" open><summary><h3>Dashes, parentheses, slashes and quotation marks</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span></p>
+<ul>
+<li><b>Dashes and parentheses</b> mark a sharp break in continuity. They set apart an element that interrupts the sentence, or ideas that commas could confuse. A dash can also introduce a list or elaborate on what was just said.
+<div class="ex ok">David picked up the bat—his father made it for him the week before—and headed toward home plate.
+David picked up the bat (his father made it for him the week before) and headed toward home plate.</div></li>
+<li><b>Slashes</b> should not be used often in formal writing; use one only if there is no better way to express paired opposites. (Good: good/evil. Better: rephrase, e.g., "the juxtaposition between good and evil.")</li>
+<li><b>Quotation marks</b> set off direct quotations, sarcastic or specially used phrases (including intentional misuse), and literal translations of foreign phrases (or use single quotation marks in text for a direct translation).
+<div class="ex ok">…et tu Brute ("you too, Brutus?")
+The word <i>astronaut</i> comes from the Greek <i>ástron</i>, 'star,' and <i>nautes</i>, which means sailor.</div></li></ul>
+</div></details>
+
+<details class="topic" id="ch11-end" open><summary><h3>Periods, question marks and exclamation points</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span></p>
+<ul>
+<li><b>Periods</b> end declarative sentences. Do not add two spaces after a period unless instructed.</li>
+<li><b>Exclamation points:</b> do not use them, except in a direct quote.</li>
+<li><b>Question marks</b> end interrogative sentences. Inside the quotation marks if the quoted passage is a question; outside if the quotation is part of an overall question.
+<div class="ex ok">The client asked his lawyer, "Aren't you even going to prepare a brief?"
+When did Wordsworth write "Poem to Coleridge"?</div></li></ul>
+<div class="call an"><b class="l">Analogy</b>The question mark follows whoever is asking. If the quoted person asked it, it stays inside the quotation; if you are the one asking, it goes outside.</div>
+</div></details>
+<div class="nav2" data-nav="ch11"></div>
+</section>
+
+<section class="chapter" id="ch12" data-part="Part III · Mechanics of Writing" data-title="12 · Spelling and Quotations">
+<header><div class="no">Chapter 12</div><h2>Spelling and Quotations</h2>
+<p>Spelling consistency, and how to bring other writers' words into your paper: short quotations, ellipses, and block quotations for prose, poetry and plays.</p></header>
+
+<details class="topic" id="ch12-spelling" open><summary><h3>Spelling</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span></p>
+<ul>
+<li>Use one dictionary and choose its first-listed spelling.</li>
+<li>Spell every word consistently, except inside quotations.</li>
+<li>If a quotation contains a spelling or grammar error, put <i>sic</i> in italics, in brackets, after it: "the client demonstrated full culpibility [<i>sic</i>] for the crime."</li>
+<li>Do not divide words between lines. Turn off auto-hyphenation.</li>
+<li>Foreign words keep exact spelling, including accents, capitalization and other symbols (tildes, umlauts, accents, ampersands).</li></ul>
+</div></details>
+
+<details class="topic" id="ch12-quotes" open><summary><h3>Quoting inside your sentences</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span> Choose quotations carefully, do not overuse them, and keep them as brief as possible. Introduce them with accurate sentence structure. A quotation can be:</p>
+<div class="tw"><table><tr><th>Method</th><th>Example (invented author and source)</th></tr>
+<tr><td>Integrated directly</td><td>After keepers answer the call, they meet a veteran who “hands over the lantern and the rules” (Whitcomb 57).</td></tr>
+<tr><td>Introduced</td><td>As Whitcomb states, “The first night is a test of the rules” (57).</td></tr>
+<tr><td>Placed in the middle</td><td>A keeper may need “the lantern and the rules” if he intends to last (Whitcomb 57).</td></tr></table></div>
+<h4>Ellipses</h4>
+<p>Use an ellipsis (…) to show omissions or incompletions in a quotation. Never omit text if doing so changes the context or meaning.</p>
+<div class="call an"><b class="l">Analogy</b>An ellipsis is a jump cut in a film. You may trim the footage, but you may not cut so that the scene means something different from the original.</div>
+</div></details>
+
+<details class="topic" id="ch12-block" open><summary><h3>Block quotations</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span> A prose quotation <b>longer than four lines</b> is shown as a block quotation:</p>
+<ol class="flow">
+<li><b>Introduce it with a colon</b>End your own sentence, then start a new line</li>
+<li><b>Indent the whole quotation</b>One inch from the left margin, per the outline</li>
+<li><b>Double-space it</b>Same as the rest of the paper</li>
+<li><b>No quotation marks</b></li>
+<li class="end"><b>Put the citation after the final punctuation</b>In parentheses, with no period after it</li></ol>
+<div class="call cf"><b class="l"><span class="tag chk">Check</span> One inch or half an inch?</b>The outline says to indent block quotations one inch. My understanding is that the current MLA Handbook sets block quotations half an inch from the left margin. Confirm with your instructor.</div>
+<div class="call an"><b class="l">Analogy</b>A block quotation is a guest speaker introduced from the stage. They get their own indented podium and no quote marks, because the shape of the block already tells the audience that someone else is speaking.</div>
+</div></details>
+
+<details class="topic" id="ch12-poetry" open><summary><h3>Poetry</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span> Cite <b>line numbers</b>, not page numbers.</p>
+<div class="tw"><table><tr><th>Length</th><th>Treatment</th></tr>
+<tr><td>One line</td><td>A regular quotation inside your sentence, with the line number in parentheses</td></tr>
+<tr><td>Two to three lines</td><td>A regular quotation, with a slash (/) marking each line break; cite the range of lines (20–22)</td></tr>
+<tr><td>Longer</td><td>Verse block: start on a new line, indent one inch, keep the poem's line breaks. Cite the line numbers in parentheses, set off from the text, with no period</td></tr></table></div>
+</div></details>
+
+<details class="topic" id="ch12-drama" open><summary><h3>Dialogue from plays</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span> Use block-quote conventions for dialogue, and cite the lines from the play after the final sentence with no period.</p>
+<ul>
+<li>Indent one inch from the left.</li>
+<li>Indent each later line of the same character's speech an additional quarter inch.</li>
+<li>Begin each speech with the character's name in capital letters followed by a period.</li>
+<li>Include all stage directions exactly as stated in the text.</li></ul>
+<div class="call an"><b class="l">Analogy</b>A script block on the page looks like a script on stage: names on the left, speeches indented underneath, stage directions kept exactly as the playwright wrote them.</div>
+</div></details>
+
+<details class="topic" id="ch12-trans" open><summary><h3>Translations</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span> When you quote a translation, or translate directly for the reader, put the translation and its source (if there is one) in parentheses after the translation. Example from Chapter 5: “una selva oscura” (“a dark wood”; 1.2; Ciardi 28).</p>
+</div></details>
+
+<details class="topic" id="ch12-flow" open><summary><h3>Which quotation format?</h3></summary><div class="body">
+<ol class="flow">
+<li class="dec"><b>Is it poetry?</b></li>
+<li><b>Yes</b>Use line numbers. One to three lines go in the text with slashes; longer goes in a verse block</li>
+<li class="dec"><b>Is it a play's dialogue?</b></li>
+<li><b>Yes</b>Block with CHARACTER NAMES, stage directions and line numbers</li>
+<li class="dec"><b>Is prose longer than four lines?</b></li>
+<li><b>Yes</b>Block quotation, no quotation marks</li>
+<li class="end"><b>Otherwise</b>Short quotation in your sentence, in quotation marks, with (Author page)</li></ol>
+</div></details>
+<div class="nav2" data-nav="ch12"></div>
+</section>
+<section class="chapter" id="ch13" data-part="Part IV · Works Cited" data-title="13 · Works Cited: Core Elements">
+<header><div class="no">Chapter 13</div><h2>Works Cited: Core Elements</h2>
+<p>How to format the list, and the nine core elements every entry is built from.</p></header>
+
+<details class="topic" id="ch13-page" open><summary><h3>The Works Cited page</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span></p>
+<ul>
+<li>It appears at the end of the paper, on a <b>new page</b>, double-spaced.</li>
+<li>Title it <b>Works Cited</b>. For one source use <b>Work Cited</b>. For works you consulted but did not borrow from, use <b>Works Consulted</b>. For a combination, <b>Works Cited and Consulted</b>.</li>
+<li>The title is centered one inch from the top, with no bold, italics or underline.</li>
+<li>Entries are left-justified. Any second and later lines are indented one-half inch (five spaces), a <b>hanging indent</b>.</li>
+<li>Entries are alphabetical by the first element (usually the author's last name).</li></ul>
+<div class="call an"><b class="l">Analogy</b>A hanging indent is a coat rack: the first line hangs flush on the wall (the author's name, so you can scan down the list) and the rest of the entry drapes beneath it, indented.</div>
+</div></details>
+
+<details class="topic" id="ch13-template" open><summary><h3>The template of core elements</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span> Every entry follows this template. The punctuation mark after each element is part of the template. Skip any element the source does not have.</p>
+<div class="ex">Author. Title of source. Container 1: Title of container, Other contributors, Version, Number, Publisher, Publication date, Location. Container 2: Title of container, Other contributors, Version, Number, Publisher, Publication date, Location.</div>
+<h4>Build an entry, element by element</h4>
+<ol class="flow">
+<li><b>Author.</b>Last name, first name; end with a period</li>
+<li><b>Title of source.</b>Italic or in quotation marks, then a period</li>
+<li><b>Title of container,</b>The larger whole the source lives in</li>
+<li><b>Other contributors,</b>Role and name: edited by, translated by</li>
+<li><b>Version,</b>Edition or version: 2nd ed., revised ed.</li>
+<li><b>Number,</b>vol. 2, no. 1, season 6, episode 8</li>
+<li><b>Publisher,</b>Who produced it</li>
+<li><b>Publication date,</b>As it appears in the source</li>
+<li class="end"><b>Location.</b>Page numbers, disc, or URL; a period closes the entry</li></ol>
+<div class="call an"><b class="l">Analogy</b>Container 1 is a package and Container 2 is the box it came in. A song (source) lives on an album (container 1), which you found on a streaming service (container 2). You label the song, then the album, then the service, so a reader can retrace your steps.</div>
+</div></details>
+
+<details class="topic" id="ch13-author" open><summary><h3>Author</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span> List the last name, a comma, the rest of the name as it appears in the work, then a period (unless the name already ends with one).</p>
+<div class="tw"><table><tr><th>Situation</th><th>Rule</th><th>Example</th></tr>
+<tr><td>Two authors</td><td>In the order shown in the work: first author last-name-first, comma, <i>and</i>, second name in normal order</td><td>Bernecker, Sven, and Fred Dretske</td></tr>
+<tr><td>Three or more authors</td><td>First author, comma, <i>et al.</i> (italicized)</td><td>George, Michael L., et al.</td></tr>
+<tr><td>Author is not the main creator (edited collection cited as a whole, translation focus, film with a focus on a person)</td><td>After the name add a comma and the role. Put the creator of the main work where other contributors go</td><td>Rabassa, Gregory, translator. <i>One Hundred Years of Solitude</i>. By Gabriel Garcia Marquez, …</td></tr>
+<tr><td>Pseudonyms, handles, names without surnames, corporate authors</td><td>List and alphabetize as they appear. For handles with an author name, use brackets for the username</td><td>Martin, George RR [@GRRMspeaking]</td></tr>
+<tr><td>Surname before given name (e.g., Japanese, Vietnamese)</td><td>No comma</td><td>Duong Thu Huong</td></tr>
+<tr><td>Two entries beginning with the same author name</td><td>Alphabetize by the last names of the second authors</td><td>—</td></tr>
+<tr><td>More than one work by one author (including corporate authors)</td><td>Alphabetize by title; use three hyphens (---) and a period in place of the name in the second and later entries</td><td>Okafor, Ada. <i>Harbor Lights</i>. …<br>---. <i>Salt Roads</i>. …</td></tr></table></div>
+</div></details>
+
+<details class="topic" id="ch13-title" open><summary><h3>Title of source</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span> List the title, any subtitle (styled per Chapter 8), and a period.</p>
+<ul>
+<li><b>No author?</b> If the author is unknown, if the author is the organization that published the work, or if the work is a film, TV show or other work with no one person as focus: alphabetize by title, ignoring an initial <i>A</i>, <i>An</i> or <i>The</i>.</li>
+<li><b>Untitled source</b> (such as a piece in a museum): give a description, without italics or quotation marks, in place of the title. If it connects to another work's title (e.g., a forum comment), include that title in the description: Comment on "Dark Money."</li>
+<li><b>Short untitled source</b> (a tweet): use the entire text in quotation marks as the title.</li>
+<li><b>Email:</b> use the subject line in quotation marks as the title.</li></ul>
+</div></details>
+
+<details class="topic" id="ch13-container" open><summary><h3>Title of container</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span> If the source is part of a larger whole (an essay, short story, poem, article, posting, episode), list the container's title, styled like the title of the source, followed by a comma.</p>
+<ul>
+<li>For an online source, only the place of publication is the container, not a site that merely links to it. Google Images, Blackboard and Canvas may link to a container but are not the container.</li>
+<li>A work may sit in <b>two containers</b>: an article in a periodical on JSTOR; a 1973 film available on Netflix; a book published in 2000 available as an ebook.</li></ul>
+<div class="call an"><b class="l">Analogy</b>A container is the bookshelf the source sits on. The shelf that merely points you to another shelf (a search portal) does not count; the shelf the source actually sits on does.</div>
+</div></details>
+
+<details class="topic" id="ch13-others" open><summary><h3>Contributors, version, number, publisher, date, location</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span></p>
+<div class="tw"><table><tr><th>Element</th><th>Rules</th></tr>
+<tr><td>Other contributors</td><td>List the unabbreviated role, then the name, then a comma. If the contributor worked on only a part of the container, put them after the source title, not the container. With many contributors, list those most relevant. Roles: adapted by, by, directed by, edited by, illustrated by, introduction by, narrated by, performed by, translated by</td></tr>
+<tr><td>Version</td><td>List it, followed by a comma. Abbreviate <i>edition</i>. Examples: 2nd ed., King James Version, director's cut, expanded ed., revised ed., unabridged version, updated ed., version 1.3.1</td></tr>
+<tr><td>Number</td><td>For a book, journal or TV show in a series, list the part and number: vol. 2, no. 1, season 6, episode 8</td></tr>
+<tr><td>Publisher</td><td>List the name, then a comma. If several publishers are listed, use the one mainly responsible; if equally responsible, separate with a forward slash (/). <b>Omit the publisher</b> for a periodical, a self-published work, a website with the same title as its publisher, or a website such as JSTOR, WordPress or YouTube that does not produce the work</td></tr>
+<tr><td>Publication date</td><td>As it appears in the source. A comma after it if a location follows, a period if it ends the citation. May be a year, month and year, day and month, season, time stamp or range. For books use the title-page date or the latest copyright date. If the online date differs from the print date, use the online date only. If the source shows a time (e.g., a forum comment), list it after the date</td></tr>
+<tr><td>Location</td><td>Page numbers if the source is in a container: p. 294 or pp. 91–124. If your instructor or institution requires it, the URL or DOI without brackets. For DVD or media sets, the disc number (disc 3)</td></tr></table></div>
+<div class="call an"><b class="l">Analogy</b>Think of the nine elements as the labels on a package at the post office: sender (author), contents (title), package (container), handlers (contributors), edition (version), batch number (number), warehouse (publisher), date stamped (date), shelf location (location). Missing a label does not mean you leave the package out; it means that line is blank.</div>
+</div></details>
+<div class="nav2" data-nav="ch13"></div>
+</section>
+
+<section class="chapter" id="ch14" data-part="Part IV · Works Cited" data-title="14 · Works Cited: Examples">
+<header><div class="no">Chapter 14</div><h2>Works Cited: Examples</h2>
+<p>Every example from the outline, grouped by source type. Entries are shown flush left here; on your page, indent second and later lines half an inch.</p></header>
+
+<details class="topic" id="ch14-books" open><summary><h3>Books</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span></p>
+<h4>One author</h4>
+<div class="ex">Middlekauff, Robert. <i>The Glorious Cause: The American Revolution, 1763–1789</i>. Revised and expanded ed., Oxford UP, 2007.</div>
+<h4>Two authors or editors</h4>
+<div class="ex">Bernecker, Sven, and Fred Dretske, editors. <i>Knowledge: Readings in Contemporary Epistemology</i>. Oxford UP, 2000.</div>
+<h4>Three or more authors or editors</h4>
+<div class="ex">George, Michael L., et al. <i>The Lean Six Sigma Pocket Toolbook</i>. McGraw-Hill, 2005.</div>
+<h4>Anthology or compilation</h4>
+<div class="ex">Williford, Lex, and Michael Martone, editors. <i>The Scribner Anthology of Contemporary Short Fiction</i>. Simon &amp; Schuster, 2007.</div>
+<h4>Work within an anthology or collection</h4>
+<div class="ex">Ueunten, Wesley Iwao. "Rising Up from a Sea of Discontent: The 1970 Koza Uprising in U.S.-Occupied Okinawa." <i>Militarized Currents: Toward a Decolonized Future in Asia and the Pacific</i>, edited by Setsu Shigematsu and Keith L. Camacho, U of Minnesota P, 2010, pp. 91–124.</div>
+<h4>Translated book, focus on the translation</h4>
+<div class="ex">Rabassa, Gregory, translator. <i>One Hundred Years of Solitude</i>. By Gabriel Garcia Marquez, Random House, 1995.</div>
+<h4>Translated book, focus not mainly on the translation</h4>
+<div class="ex">Garcia Marquez, Gabriel. <i>One Hundred Years of Solitude</i>. Translated by Gregory Rabassa, Random House, 1995.</div>
+<h4>Book with multiple editions</h4>
+<div class="ex"><i>MLA Handbook</i>. 9th ed., Modern Language Association of America, 2021.</div>
+<p>Sources dated before 1900 may be cited with the city of publication in place of the publisher.</p>
+</div></details>
+
+<details class="topic" id="ch14-periodicals" open><summary><h3>Periodicals: journals, newspapers, magazines</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span></p>
+<h4>Article in a scholarly journal</h4>
+<div class="ex">Connell, R. W., and James W. Messerschmidt. "Hegemonic Masculinity: Rethinking the Concept." <i>Gender and Society</i>, vol. 19, no. 6, 2005, pp. 829–59.
+Love, Glen A. "Shakespeare's Origin of Species and Darwin's Tempest." <i>Configurations</i>, vol. 18, no. 2, 2010, pp. 121–40.
+Cowdery, Lauren T. "Henry James and the 'Transcendent Adventure': The Search for the Self in the Introduction to <i>The Tempest</i>." <i>The Henry James Review</i>, vol. 3, no. 2, 1982, pp. 145–53.</div>
+<h4>Journal article online, with URL</h4>
+<div class="ex">O'Carroll, John, and Chris Fleming. "The Dying of the Epic." <i>Anthropoetics</i>, vol. 16, no. 2, 2011. www.anthropoetics.ucla.edu/ap1602.</div>
+<h4>Article in an online database, with URL</h4>
+<div class="ex">Daft, Richard L., and Arie Y. Lewin. "Where Are the Theories for the 'New' Organizational Forms? An Editorial Essay." <i>Organization Science</i>, vol. 4, no. 4, 1993, pp. i–vi. <i>JSTOR</i>, www.jstor.org/stable/2635077.</div>
+<p>The database (<i>JSTOR</i>) is the second container.</p>
+<h4>Newspaper article</h4>
+<div class="ex">Savage, David G. "Redistricting Push Puts a Lot on Line." <i>Sun-Sentinel</i> [Fort Lauderdale], 14 Aug. 2011, p. 3A.</div>
+<h4>Magazine article</h4>
+<p>Abbreviate months, but not May, June or July. Do not give volume and issue numbers even if they are listed.</p>
+<div class="ex">Laurent, Olivier. "See What Undocumented Immigrants Carry Across the Border." <i>TIME Magazine</i>, 30 Jan. 2015, www.time.com/3647891/undocumented-immigrants-bags.
+"Why Are <i>The Economist's</i> Writers Anonymous?" <i>The Economist</i>, 4 Sept. 2013, www.economist.com/blogs/economist-explains/2013/09/economistexplains-itself-1.</div>
+<div class="call cf"><b class="l"><span class="tag chk">Check</span> Details in the periodical examples</b>(1) The outline prints the TIME date as "30 Jan, 2015" with a comma after the month; I wrote it without. (2) The outline abbreviates all months except May, June and July. My understanding is that the Handbook spells out any month of four letters or fewer, so March and April are spelled out too. (3) Capitalization in the <i>Economist</i> title was normalized to title case.</div>
+</div></details>
+
+<details class="topic" id="ch14-other" open><summary><h3>Other sources</h3></summary><div class="body">
+<p><span class="tag bk">Guide</span></p>
+<div class="tw"><table><tr><th>Source</th><th>Entry</th></tr>
+<tr><td>Blog</td><td>Shaw, Julia. "The Memory Illusion." <i>Mind Guest Blog</i>, <i>Scientific American Blogs</i>, 13 June 2016, blogs.scientificamerican.com/mind-guest-blog/the-memory-illusion.</td></tr>
+<tr><td>Comment on a forum</td><td>Elle. "Charlotte Bronte: A Fiery Heart." <i>So Many Books</i>, 6 Apr. 2016, 3:10 a.m., somanybooksblog.com/2016/04/05/charlotte-bronte-a-fiery-heart.</td></tr>
+<tr><td>Email</td><td>Smith, Jane. "Re: The Tempest and Female Figures." Received by John J. Smith, 12 Mar. 2013.</td></tr>
+<tr><td>Film</td><td><i>Mean Streets</i>. Directed by Martin Scorsese, performance by Robert DeNiro and Harvey Keitel, Warner Brothers, 1973.</td></tr>
+<tr><td>Film, focus on DVD features</td><td><i>Mean Streets</i>. 1973. Directed by Martin Scorsese, performance by Robert DeNiro and Harvey Keitel, Warner Brothers, 2004, disc 5.</td></tr>
+<tr><td>Letter</td><td>Melville, Herman. "Letter to Nathaniel Hawthorne." Hawthorne Paper Collection, University of New Hampshire Library, 6 Aug. 1850.</td></tr>
+<tr><td>Musical score</td><td>Williams, John. <i>Hedwig's Theme</i>. Warner Brothers, 2005.</td></tr>
+<tr><td>Oral presentation</td><td>Alkalimat, Abdul. "eBlack: Revolution in the Revolution." Digital Diasporas Conference, 2 May 2008, University of Maryland, College Park.</td></tr>
+<tr><td>Performance</td><td><i>Our Town</i>. By Thornton Wilder, directed by John Smith, performed by Philip Fitzgerald and Lana King, Amateur Theatre Company, 15 Jan. 2014, Buell Theater, Denver.</td></tr>
+<tr><td>Personal interview</td><td>Smith, Stephen. Personal interview. 5 Nov. 2002.</td></tr>
+<tr><td>Interview, print</td><td>Dreifus, Claudia. "A Conversation with Ellen Bialystok." <i>New York Times</i>, New York ed., 31 May 2011, p. D2.</td></tr>
+<tr><td>Interview, online</td><td>Dreifus, Claudia. "The Bilingual Advantage." <i>New York Times</i>, 31 May 2011, www.nytimes.com/2011/05/31/science/31conversation.html.</td></tr>
+<tr><td>Sound recording</td><td>Foo Fighters. <i>In Your Honor</i>. RCA, 2005.</td></tr>
+<tr><td>Television or radio</td><td>"Bass Player Wanted." Narrated by Bob Saget, directed by Pamela Fryman, <i>How I Met Your Mother</i>, CBS, 16 Dec. 2013.</td></tr>
+<tr><td>TV or radio, focus on a contributor</td><td>Pelosi, Nancy, performer. "Paulson, Pelosi &amp; Ayahuasca." <i>Chelsea</i>, season 1, episode 19, Netflix, 23 June 2016, www.netflix.com/title/80049872.</td></tr>
+<tr><td>Tweet</td><td>Template: Author. "Full text in place of title." Publisher, publication date and time, location.<br>@Zen_Moments. "I'm not afraid of storms, for I'm learning how to sail my ship. ~ Louisa May Alcott." Twitter, 24 June 2016, 1:48 p.m., twitter.com/Zen_Moments/status/746444977572614144.</td></tr>
+<tr><td>Visual art</td><td>Leonardo da Vinci. <i>Mona Lisa</i>. 1503–1506? Oil on poplar. The Louvre, Paris.</td></tr>
+<tr><td>Website</td><td>Smith, Martha Nell, et al., editors. <i>Dickinson Electronic Archives</i>. University of Maryland, 1994, www.emilydickinson.org/index.html.</td></tr></table></div>
+<div class="call cf"><b class="l"><span class="tag chk">Check</span> Small corrections I made</b>The outline prints "Warner Brothers., 1973" (stray period), "Warner Brother's, 2005" (stray apostrophe), and "Twitter," which the platform now calls X. I corrected the first two and left <i>Twitter</i> as printed; use the platform's current name if your instructor expects it. Also check whether your instructor wants URLs at all (the outline says to include them if required, without brackets).</div>
+</div></details>
+
+<details class="topic" id="ch14-pick" open><summary><h3>How do I cite this?</h3></summary><div class="body">
+<ol class="flow">
+<li class="dec"><b>Is there a named author or creator?</b></li>
+<li><b>If not</b>Start with the title, and alphabetize by it, ignoring A, An, The</li>
+<li class="dec"><b>Is the source part of something larger?</b></li>
+<li><b>If yes</b>Source title in quotation marks, container title in italics</li>
+<li class="dec"><b>Did you find it inside another container (database, streaming site)?</b></li>
+<li><b>If yes</b>Add Container 2 after the first, ending with its location</li>
+<li class="end"><b>Check each element</b>Skip any the source does not have, then alphabetize the list</li></ol>
+</div></details>
+<div class="nav2" data-nav="ch14"></div>
+</section>
+
+<section class="chapter" id="concl" data-part="Close" data-title="Conclusion">
+<header><div class="no">Conclusion</div><h2>Using MLA well</h2></header>
+<details class="topic" id="concl-use" open><summary><h3>Keep the system, not just the rules</h3></summary><div class="body">
+<ul>
+<li>MLA is built on consistency. Apply the same template to every source and the same mechanics to every page.</li>
+<li>Every in-text citation must lead to one entry in the Works Cited list, and every entry must be cited somewhere in the paper.</li>
+<li>Follow your instructor's or publisher's instructions first, then this guide, then the full <i>MLA Handbook</i> for anything the outline cannot cover.</li>
+<li>The outline itself says it is condensed and cannot cover every aspect of the guidelines. When a rule matters, verify it.</li></ul>
+<div class="call an"><b class="l">Analogy</b>MLA is a map legend. It does not tell you where to travel, only what each symbol means, so any reader can pick up your map and navigate it without asking you.</div>
+</div></details>
+<div class="nav2" data-nav="concl"></div>
+</section>
+
+<section class="chapter" id="glossary" data-part="Close" data-title="Glossary">
+<header><div class="no">Glossary</div><h2>Glossary</h2>
+<p>Terms used in this guide, A to Z, with the chapter to read for more.</p></header>
+<details class="topic" id="glossary-terms" open><summary><h3>Terms A to Z</h3></summary><div class="body">
+<dl class="gloss">
+<dt id="g-abstract">Abstract collection</dt><dd>A reference work of article summaries, such as <i>Historical Abstracts</i>. See Chapter 2.</dd>
+<dt id="g-acronym">Acronym</dt><dd>An abbreviation of initials written with no periods or spaces (NIH). Write the full term first. See Chapter 7.</dd>
+<dt id="g-block">Block quotation</dt><dd>A prose quotation longer than four lines, set off with a colon, indented, with no quotation marks. See Chapter 12.</dd>
+<dt id="g-boolean">Boolean search</dt><dd>A search using <i>and</i>, <i>or</i>, <i>not</i> to widen or narrow results. See Chapter 2.</dd>
+<dt id="g-container">Container</dt><dd>The larger whole a source sits in, such as a journal, website, anthology or streaming service. See Chapter 13.</dd>
+<dt id="g-core">Core elements</dt><dd>The nine slots of a Works Cited entry: author, title of source, title of container, other contributors, version, number, publisher, publication date, location. See Chapter 13.</dd>
+<dt id="g-endnote">Endnote</dt><dd>A numbered explanatory note collected on a Notes page before Works Cited. See Chapter 4.</dd>
+<dt id="g-etal"><i>et al.</i></dt><dd>"And others." Used after the first author when a work has three or more authors. See Chapter 13.</dd>
+<dt id="g-hanging">Hanging indent</dt><dd>Every line after the first is indented half an inch. Used in Works Cited. See Chapter 13.</dd>
+<dt id="g-inclusive">Inclusive language</dt><dd>Wording chosen so that readers of any identity are respected and not excluded. See Chapter 6.</dd>
+<dt id="g-index">Index</dt><dd>An alphabetical subject list that locates material in newspapers, journals and magazines. See Chapter 2.</dd>
+<dt id="g-parenthetical">Parenthetical citation</dt><dd>The (Author page) note inside a sentence that points to a Works Cited entry. See Chapter 5.</dd>
+<dt id="g-peer">Peer-reviewed</dt><dd>Evaluated by professionals in the field before publication; the ideal source. See Chapter 2.</dd>
+<dt id="g-plagiarism">Plagiarism</dt><dd>Using someone else's work or ideas as your own, intentionally or not. See Chapter 3.</dd>
+<dt id="g-primary">Primary research</dt><dd>First-hand investigation. See Chapter 2.</dd>
+<dt id="g-people">People-first language</dt><dd>Wording that does not define someone by one aspect of their experience: a person with vision loss. See Chapter 6.</dd>
+<dt id="g-qtd">qtd. in</dt><dd>"Quoted in." Marks a quotation you found in someone else's work. See Chapter 5.</dd>
+<dt id="g-secondary">Secondary research</dt><dd>Examining other researchers' work. See Chapter 2.</dd>
+<dt id="g-sentence">Sentence case</dt><dd>Capitalize only the first word, the first word after a colon, and proper nouns. See Chapter 8.</dd>
+<dt id="g-sic"><i>sic</i></dt><dd>Italic, in brackets, after an error in a quotation to show it is the original's. See Chapter 12.</dd>
+<dt id="g-title">Title case</dt><dd>Capitalize the first and last words and all principal words; lowercase articles, short prepositions, coordinating conjunctions and <i>to</i>. See Chapter 8.</dd>
+<dt id="g-working">Working bibliography</dt><dd>A growing list of sources with notes, kept while researching, later turned into Works Cited. See Chapter 2.</dd>
+<dt id="g-cited">Works Cited</dt><dd>The alphabetized list of sources cited, at the end of the paper. See Chapter 13.</dd>
+</dl></div></details>
+</section>
+
+<section class="chapter" id="app" data-part="Appendix" data-title="Checklist, practice and check notes">
+<header><div class="no">Appendix</div><h2>Checklist, practice and check notes</h2></header>
+
+<details class="topic" id="app-checklist" open><summary><h3>Final paper checklist</h3></summary><div class="body">
+<p>Work through these in order before you submit. Ticks are kept in this browser only.</p>
+<ol class="flow">
+<li><b>Format</b>12-point, double-spaced, one-inch margins, header, no title page</li>
+<li><b>First page</b>Name, instructor, course, date, centered title</li>
+<li><b>Mechanics pass</b>Abbreviations, capitals, italics, numbers, punctuation</li>
+<li><b>Quotations</b>Short ones in marks, long ones in blocks, ellipses honest</li>
+<li class="dec"><b>Does every in-text citation have a Works Cited entry?</b></li>
+<li><b>Works Cited</b>New page, alphabetical, hanging indent</li>
+<li class="end"><b>Integrity check</b>Every idea and phrase credited</li></ol>
+<ul id="chk" style="list-style:none;padding-left:0">
+<li><label><input type="checkbox" data-k="a"> Header: last name and page number, upper right, half inch from the top</label></li>
+<li><label><input type="checkbox" data-k="b"> No title page; name, instructor, course and date on page one</label></li>
+<li><label><input type="checkbox" data-k="c"> Entire paper double-spaced, 12-point, margins one inch, left-justified</label></li>
+<li><label><input type="checkbox" data-k="d"> Headings consistent and not indented; no lone subheadings</label></li>
+<li><label><input type="checkbox" data-k="e"> Titles: italics for standalone works, quotation marks for parts; title case</label></li>
+<li><label><input type="checkbox" data-k="f"> No abbreviations in running text; acronyms written out the first time</label></li>
+<li><label><input type="checkbox" data-k="g"> Numbers: one-or-two-word numbers spelled out; no sentence starts with a numeral</label></li>
+<li><label><input type="checkbox" data-k="h"> Quotations short, introduced and cited; block quotes only when longer than four lines</label></li>
+<li><label><input type="checkbox" data-k="i"> Every paraphrase and borrowed idea cited with author and page</label></li>
+<li><label><input type="checkbox" data-k="j"> Every parenthetical citation matches an entry in the list</label></li>
+<li><label><input type="checkbox" data-k="k"> Works Cited on a new page, titled correctly, alphabetized, hanging indent half inch</label></li>
+<li><label><input type="checkbox" data-k="l"> Inclusive language checked: relevance, pronouns, people-first wording</label></li></ul>
+</div></details>
+
+<details class="topic" id="app-practice" open><summary><h3>Practice: fix it</h3></summary><div class="body">
+<p>Try each one first, then open the answer. The sources are invented.</p>
+<h4>1 · Book entry</h4>
+<div class="ex no">Smith, John. Hidden Rivers. 2019, Harbor Press.</div>
+<details><summary>Answer</summary><div class="ex ok">Smith, John. <i>Hidden Rivers</i>. Harbor Press, 2019.</div><p>Order is publisher, then date; the title of an independent work is italicized.</p></details>
+<h4>2 · Journal article with three authors</h4>
+<div class="ex no">Lee, Mina, Robert Cho, and Ana Ruiz. 'Tides and Time'. Journal of Coastal Studies vol 4 no 2 2020 pp 11-30</div>
+<details><summary>Answer</summary><div class="ex ok">Lee, Mina, et al. "Tides and Time." <i>Journal of Coastal Studies</i>, vol. 4, no. 2, 2020, pp. 11–30.</div><p>Three or more authors become <i>et al.</i>; the article is in quotation marks and the journal in italics; volume and number use the abbreviations; the page range uses an en dash.</p></details>
+<h4>3 · In-text citation</h4>
+<div class="ex no">Whitcomb (page 22) argues that routine saved the keepers.</div>
+<details><summary>Answer</summary><div class="ex ok">Whitcomb argues that routine saved the keepers (22).</div><p>The author is already in your sentence, so only the page goes in parentheses, with the period after it.</p></details>
+<h4>4 · Numbers</h4>
+<div class="ex no">Only ten of the one hundred twenty-five cats were Siamese.</div>
+<details><summary>Answer</summary><div class="ex ok">Only 10 of the 125 cats were Siamese.</div><p>Do not mix numerals and words in one sentence; when any number needs more than two words, use numerals for them all.</p></details>
+<h4>5 · Title capitalization</h4>
+<div class="ex no">the art of the deal in a changing world</div>
+<details><summary>Answer</summary><div class="ex ok">The Art of the Deal in a Changing World</div><p>The first word is always capitalized; articles and short prepositions stay lowercase mid-title.</p></details>
+<h4>6 · Two works by one author</h4>
+<div class="ex no">Okafor, Ada. Salt Roads. Pier Press, 2015.
+Okafor, Ada. Harbor Lights. Pier Press, 2010.</div>
+<details><summary>Answer</summary><div class="ex ok">Okafor, Ada. <i>Harbor Lights</i>. Pier Press, 2010.
+---. <i>Salt Roads</i>. Pier Press, 2015.</div><p>Alphabetize by title (Harbor before Salt) and use three hyphens for the author's name after the first entry.</p></details>
+<h4>7 · A six-line prose quotation</h4>
+<details><summary>Answer</summary><p>Longer than four lines, so it is a block quotation: end your sentence with a colon, start a new line, indent the quotation, double-space it, leave out quotation marks, and put the citation in parentheses after the final period with no period after it.</p></details>
+</div></details>
+
+<details class="topic" id="app-check" open><summary><h3>Check notes: where the outline needs a second look</h3></summary><div class="body">
+<p>The uploaded outline is condensed, and I found these places where it contradicts itself, contains an apparent typo, or differs from my understanding of the full <i>MLA Handbook</i>. Verify before relying on them.</p>
+<div class="tw"><table><tr><th>Point</th><th>Outline says</th><th>This guide does</th></tr>
+<tr><td>Block quotation indent</td><td>One inch from the left margin</td><td>Reports the outline, flags that the Handbook may say half an inch</td></tr>
+<tr><td>Month abbreviations</td><td>Abbreviate all except May, June, July</td><td>Reports the outline, flags that March and April may also be spelled out</td></tr>
+<tr><td>Date typo</td><td>"June 16, 1094"</td><td>Corrected to 1904</td></tr>
+<tr><td>Possessive of Dickens</td><td>Rule says add 's, but example writes "Dickens'"</td><td>Notes the conflict; Dickens's follows the rule</td></tr>
+<tr><td>TIME entry</td><td>"30 Jan, 2015"</td><td>Written without the stray comma</td></tr>
+<tr><td>Film and score entries</td><td>"Warner Brothers., 1973"; "Warner Brother's"</td><td>Corrected</td></tr>
+<tr><td>Twitter</td><td>Uses "Twitter" as the publisher</td><td>Left as printed; the platform is now called X</td></tr>
+<tr><td>Older-style source lines</td><td>Plagiarism examples use "Novato, CA: … Print."; a spelling example uses "Web. 28 Jan. 2015."</td><td>Not reproduced; modern entries drop medium tags and places of publication</td></tr>
+<tr><td>Latinx</td><td>Suggests replacing Latino or Latina</td><td>Reports it, advises following the community's own preference</td></tr>
+<tr><td>Combined parentheticals</td><td>Square brackets for the second item, no example</td><td>Notes the missing example</td></tr></table></div>
+</div></details>
+
+<details class="topic" id="app-sources" open><summary><h3>Sources</h3></summary><div class="body">
+<ul>
+<li><i>MLA Guidelines, 9th Edition</i>, QuickStudy Academic outline, BarCharts, Inc., 2022 (uploaded PDF, 6 pages). Every rule in this guide comes from it, unless a Check note says otherwise.</li>
+<li>The outline states that it is accurate according to the <i>MLA Handbook</i>, 9th edition (Modern Language Association of America, 2021). For anything the outline cannot cover, use the Handbook itself or its official site.</li></ul>
+<p>Examples marked invented (Whitcomb, <i>The Keepers</i>; Okafor; Lee, Cho and Ruiz) were created for this guide so that no real text is quoted.</p>
+</div></details>
+</section>
+
+<footer class="src">MLA Style Working Guide · built from the uploaded 9th-edition QuickStudy outline · Not affiliated with the Modern Language Association</footer>
+<p class="src2">2026. Study material developed by Bij GA.</p>
+<div id="empty">No topics match that search.</div>
+</main>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var chapters=$$("section.chapter"),topics=$$("details.topic");
+var toc=$("#toc"),q=$("#q"),count=$("#count");
+/* theme */
+var root=document.documentElement,thm=$("#thm");
+function isDark(){var a=root.getAttribute("data-theme");return a?a==="dark":matchMedia("(prefers-color-scheme:dark)").matches}
+function paint(){var d=isDark();root.toggleAttribute("data-dark",d);thm.setAttribute("aria-label",d?"Switch to light theme":"Switch to dark theme")}
+try{var t=localStorage.getItem("mla-theme");if(t)root.setAttribute("data-theme",t)}catch(e){}
+paint();
+matchMedia("(prefers-color-scheme:dark)").addEventListener&&matchMedia("(prefers-color-scheme:dark)").addEventListener("change",paint);
+thm.addEventListener("click",function(){var n=isDark()?"light":"dark";root.setAttribute("data-theme",n);try{localStorage.setItem("mla-theme",n)}catch(e){}paint()});
+/* build toc */
+var lastPart="";
+chapters.forEach(function(ch){
+  var part=ch.getAttribute("data-part");
+  if(part!==lastPart){var p=document.createElement("div");p.className="part";p.textContent=part;toc.appendChild(p);lastPart=part}
+  var g=document.createElement("div");g.className="grp";g.setAttribute("data-ch",ch.id);
+  var a=document.createElement("a");a.className="ch";a.href="#"+ch.id;a.textContent=ch.getAttribute("data-title");g.appendChild(a);
+  var subs=document.createElement("div");subs.className="subs";
+  $$("details.topic",ch).forEach(function(d){var s=document.createElement("a");s.href="#"+d.id;s.textContent=$("summary h3",d).textContent;s.setAttribute("data-t",d.id);subs.appendChild(s)});
+  g.appendChild(subs);toc.appendChild(g);
+});
+/* prev/next */
+$$(".nav2").forEach(function(n){
+  var id=n.getAttribute("data-nav"),i=chapters.findIndex(function(c){return c.id===id});
+  var h="";
+  if(i>0)h+='<a href="#'+chapters[i-1].id+'">← '+chapters[i-1].getAttribute("data-title")+'</a>';else h+="<span></span>";
+  if(i<chapters.length-1){var nx=chapters[i+1],np=nx.getAttribute("data-part")!==chapters[i].getAttribute("data-part");h+='<a href="#'+nx.id+'">'+(np?"Next part: ":"")+nx.getAttribute("data-title")+' →</a>'}
+  n.innerHTML=h;
+});
+/* one chapter at a time */
+var curCh=null,hero=$(".hero");
+function showChapter(id){
+  if(id===curCh)return false;curCh=id;
+  chapters.forEach(function(c){c.classList.toggle("off",c.id!==id)});
+  hero.classList.toggle("off",id!==chapters[0].id);
+  return true;
+}
+showChapter(chapters[0].id);
+/* open target on hash: switching chapter jumps instantly, same-chapter jumps may glide */
+function go(hash,smooth){
+  var id=decodeURIComponent((hash||"").replace("#",""));if(!id)return;
+  var el=document.getElementById(id);if(!el)return;
+  var own=el.closest("section.chapter"),switched=false;
+  if(own)switched=showChapter(own.id);
+  if(el.tagName==="DETAILS")el.open=true;
+  if(switched&&own&&(el===own||el.tagName==="DETAILS")&&el===own){window.scrollTo(0,0)}
+  else el.scrollIntoView({behavior:(smooth&&!switched)?"smooth":"auto",block:"start"});
+  document.body.classList.remove("open");try{hamSync()}catch(e){}
+}
+toc.addEventListener("click",function(e){var a=e.target.closest("a");if(a){e.preventDefault();try{history.replaceState(null,"",a.getAttribute("href"))}catch(_){};go(a.getAttribute("href"),true)}});
+document.addEventListener("click",function(e){var a=e.target.closest("a[href^='#']");if(a&&!toc.contains(a)){var id=a.getAttribute("href");if(id.length>1){e.preventDefault();try{history.replaceState(null,"",id)}catch(_){};go(id,true)}}});
+window.addEventListener("hashchange",function(){go(location.hash,false)});
+if(location.hash)setTimeout(function(){go(location.hash,false)},60);
+document.addEventListener("click",function(e){if(e.target.closest("details.topic>summary"))e.preventDefault()});
+/* hamburger */
+var ham=$("#ham");
+function isDesk(){return matchMedia("(min-width:901px)").matches}
+function hamSync(){ham.setAttribute("aria-expanded",isDesk()?String(!document.body.classList.contains("collapsed")):String(document.body.classList.contains("open")))}
+try{if(localStorage.getItem("mla-rail")==="0")document.body.classList.add("collapsed")}catch(e){}
+ham.addEventListener("click",function(){
+  if(isDesk()){var c=document.body.classList.toggle("collapsed");try{localStorage.setItem("mla-rail",c?"0":"1")}catch(e){}}
+  else document.body.classList.toggle("open");
+  hamSync();
+});
+window.addEventListener("resize",hamSync);hamSync();
+/* search */
+var text=topics.map(function(d){return d.textContent.toLowerCase()});
+function search(){
+  var v=q.value.trim().toLowerCase(),shown=0;document.body.classList.toggle("searching",!!v);
+  if(!v){topics.forEach(function(d){d.style.display=""});chapters.forEach(function(c){c.style.display=""});$$(".toc a,.toc .part").forEach(function(a){a.classList.remove("hide")});$("#empty").style.display="none";count.textContent="";return}
+  var words=v.split(/\s+/);
+  topics.forEach(function(d,i){
+    var ok=words.every(function(w){return text[i].indexOf(w)>-1});
+    d.style.display=ok?"":"none";if(ok){d.open=true;shown++}
+    var l=$('.toc a[data-t="'+d.id+'"]');if(l)l.classList.toggle("hide",!ok);
+  });
+  chapters.forEach(function(c){var any=$$("details.topic",c).some(function(d){return d.style.display!=="none"});c.style.display=any?"":"none"});
+  $$(".toc .grp").forEach(function(g){var c=document.getElementById(g.getAttribute("data-ch"));g.classList.toggle("hide",c.style.display==="none");if(c.style.display!=="none")g.classList.add("open")});
+  count.textContent=shown+" topic"+(shown===1?"":"s")+" match";
+  $("#empty").style.display=shown?"none":"block";
+}
+q.addEventListener("input",search);
+document.addEventListener("keydown",function(e){
+  if(e.key==="/"&&document.activeElement!==q&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();document.body.classList.remove("collapsed");document.body.classList.add("open");hamSync();q.focus()}
+  if(e.key==="Escape"&&document.activeElement===q){q.value="";search();q.blur()}
+});
+/* scroll spy + progress */
+var bar=$("#bar"),grps=$$(".toc .grp");
+function spy(){
+  var h=document.documentElement,sc=h.scrollTop||document.body.scrollTop,max=h.scrollHeight-h.clientHeight;
+  bar.style.width=(max>0?sc/max*100:0)+"%";
+  var cur=chapters.filter(function(c){return c.offsetParent!==null})[0]||chapters[0],curT=null,y=sc+120;
+  chapters.forEach(function(c){if(c.offsetParent!==null&&c.offsetTop<=y)cur=c});
+  $$("details.topic",cur).forEach(function(d){if(d.offsetTop<=y&&d.style.display!=="none")curT=d});
+  grps.forEach(function(g){var on=g.getAttribute("data-ch")===cur.id;g.classList.toggle("open",on||(q.value.trim()!==""&&!g.classList.contains("hide")));$("a.ch",g).classList.toggle("active",on)});
+  $$(".subs a").forEach(function(a){a.classList.toggle("active",curT&&a.getAttribute("data-t")===curT.id)});
+}
+var tick=false;window.addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(function(){spy();tick=false})}},{passive:true});
+window.addEventListener("resize",spy);spy();
+/* checklist */
+var KEY="mla-chk";var saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+$$("#chk input").forEach(function(c){c.checked=!!saved[c.getAttribute("data-k")];c.addEventListener("change",function(){saved[c.getAttribute("data-k")]=c.checked;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}})});
+})();
+</script>
+</body>
+</html>
