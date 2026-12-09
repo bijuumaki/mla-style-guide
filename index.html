@@ -88,6 +88,7 @@ code,.ex{font-family:var(--mono);font-size:var(--fs-code)}
 .ex.ok::before{content:"Do  ";font-weight:700;color:var(--new)}
 .ex.no{background:var(--bur-soft);border-color:color-mix(in srgb,var(--bur) 25%,transparent)}
 .ex.no::before{content:"Avoid  ";font-weight:700;color:var(--bur)}
+#app-practice .ex.no{background:color-mix(in srgb,var(--bur-soft) 40%,var(--bg));border-color:color-mix(in srgb,var(--bur) 18%,transparent)}
 ol.flow{list-style:none;display:block;padding:14px 16px 4px;margin:14px 0 18px;max-width:760px;counter-reset:s;background:var(--bg);border:1px solid var(--line);border-radius:14px}
 ol.flow>li{counter-increment:s;position:relative;padding:2px 0 18px 46px;min-height:30px;font-size:var(--fs-ui);line-height:1.4;margin:0;text-align:left}
 ol.flow>li::before{content:counter(s);position:absolute;top:0;left:0;width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--panel);font:700 var(--fs-s)/28px var(--body);text-align:center;z-index:1}
