@@ -107,8 +107,8 @@ body:not(.searching) .chapter.off,body:not(.searching) .hero.off{display:none}
 footer.src{margin:56px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:var(--fs-s);color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:900px){
 .shell{display:block}
-#rail{position:fixed;inset:0 auto 0 0;width:min(86vw,330px);transform:translateX(-102%);transition:transform .2s;z-index:40;box-shadow:0 0 30px rgba(0,0,0,.25)}
-body.open #rail{transform:none}
+#rail{position:fixed;inset:0 auto 0 0;width:min(86vw,330px);transform:translateX(-102%);visibility:hidden;transition:transform .2s,visibility 0s .2s;z-index:40;box-shadow:0 0 30px rgba(0,0,0,.25)}
+body.open #rail{transform:none;visibility:visible;transition-delay:0s}
 main{padding:22px 16px 90px}
 }
 #ham{position:fixed;top:12px;left:14px;z-index:46;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
@@ -1252,6 +1252,7 @@ ham.addEventListener("click",function(){
   else document.body.classList.toggle("open");
   hamSync();
 });
+document.addEventListener("click",function(e){if(document.body.classList.contains("open")&&!e.target.closest("#rail,#ham")){document.body.classList.remove("open");hamSync()}});
 window.addEventListener("resize",hamSync);hamSync();
 /* search */
 var text=topics.map(function(d){return d.textContent.toLowerCase()});
@@ -1271,7 +1272,7 @@ function search(){
 q.addEventListener("input",search);
 document.addEventListener("keydown",function(e){
   if(e.key==="/"&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&document.activeElement!==q&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!document.activeElement.isContentEditable){e.preventDefault();document.body.classList.remove("collapsed");document.body.classList.add("open");hamSync();q.focus()}
-  if(e.key==="Escape"&&document.activeElement===q){q.value="";search();q.blur()}
+  if(e.key==="Escape"){if(document.activeElement===q&&q.value){q.value="";search();q.blur()}else if(document.body.classList.contains("open")){document.body.classList.remove("open");hamSync();ham.focus()}}
 });
 /* scroll spy + progress */
 var bar=$("#bar"),grps=$$(".toc .grp"),lastCur=null,lastSearch=false,lastT=null;
