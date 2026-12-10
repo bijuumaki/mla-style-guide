@@ -4,6 +4,6 @@ A single-page study guide to MLA style, organized into chapters and foldable top
 
 Based off MLA 9th edition. Not affiliated with the Modern Language Association (MLA).
 
-Live site: https://bijuudev.github.io/mla-style-guide/
+Live site: https://buildjuu.github.io/mla-style-guide/
 
 2026. Study material developed by Bij GA.
