@@ -81,6 +81,8 @@ th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px soli
 th{font:700 var(--fs-s)/1.3 var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--mute);background:var(--bg)}
 code,.ex{font-family:var(--mono);font-size:var(--fs-code)}
 .ex{display:block;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:8px 12px;margin:8px 0;max-width:100%;white-space:pre-wrap;line-height:1.55}
+.ex:has(.ent){white-space:normal}
+.ex .ent{display:block;padding-left:.5in;text-indent:-.5in;overflow-wrap:anywhere}
 .ex.ok{background:var(--new-soft);border-color:color-mix(in srgb,var(--new) 25%,transparent)}
 .ex.ok::before{content:"Do  ";font-weight:700;color:var(--new)}
 .ex.no{background:var(--bur-soft);border-color:color-mix(in srgb,var(--bur) 25%,transparent)}
@@ -128,7 +130,7 @@ main{padding:22px 16px 90px}
 @media (pointer:coarse){.toc a{padding:11px 10px}.toc .subs a{padding:11px 10px}}
 table.jump{min-width:0;max-width:var(--measure)}
 .tw:has(table.jump){max-width:var(--measure)}
-table.jump a{display:inline-block;padding:9px 0}
+@media (pointer:coarse),(max-width:900px){table.jump a{display:inline-block;padding:9px 0}}
 table.jump th{background:none;padding-left:0}
 table.jump th,table.jump td{border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
 table.jump td{padding:9px 10px 9px 0}
@@ -166,16 +168,6 @@ ol.flow{border-radius:26px}
 <header><h2>How to use this guide</h2>
 <p>Read it top to bottom, jump to a chapter or topic from the rail, or search.</p></header>
 
-<details class="topic" id="start-how" open><summary><h3>How this guide was built</h3></summary><div class="body">
-<p>The chapter order regroups the six pages of the uploaded <i>MLA Guidelines, 9th Edition</i> QuickStudy outline (BarCharts, 2022) into a book-like sequence: research first, then the paper, then mechanics, then the Works Cited page. Every rule in the outline is here. Nothing was added from outside it, except where a <span class="tag chk">Check</span> note says so.</p>
-<p>The outline is a condensed review, not the MLA Handbook itself, and its own copyright page says it cannot cover every rule. Your instructor's instructions always come first.</p>
-<h4>Tags used on this page</h4>
-<div class="tw"><table><tr><th>Tag</th><th>Meaning</th></tr>
-<tr><td><span class="tag bk">Guide</span></td><td>A rule or example taken straight from the uploaded QuickStudy outline.</td></tr>
-<tr><td><span class="tag chk">Check</span></td><td>The outline contradicts itself, contains a likely typo, or differs from what I understand the MLA Handbook to say. Look it up before relying on it. All of them are collected in the appendix.</td></tr></table></div>
-<div class="call an"><b class="l">Analogy</b>Think of MLA style as a shipping label. Every parcel (source) gets the same few boxes filled in (who sent it, what it is, where it came from, when), so anyone can trace it back to its origin. The rules in this guide are just the instructions for filling in the boxes the same way every time.</div>
-</div></details>
-
 <details class="topic" id="start-jump" open><summary><h3>Find a rule fast</h3></summary><div class="body">
 <div class="tw"><table class="jump"><tr><th>Rule</th><th>Where</th></tr>
 <tr><td>What counts as plagiarism</td><td><a href="#ch3">Chapter 3</a></td></tr>
@@ -195,6 +187,18 @@ ol.flow{border-radius:26px}
 <tr><td>Final checklist</td><td><a href="#app">Appendix</a></td></tr>
 <tr><td>Practice: fix the citation</td><td><a href="#app">Appendix</a></td></tr>
 </table></div></div></details>
+
+<details class="topic" id="start-how" open><summary><h3>How this guide was built</h3></summary><div class="body">
+<p>The chapter order regroups the six pages of the uploaded <i>MLA Guidelines, 9th Edition</i> QuickStudy outline (BarCharts, 2022) into a book-like sequence: research first, then the paper, then mechanics, then the Works Cited page. Every rule in the outline is here. Nothing was added from outside it, except where a <span class="tag chk">Check</span> note says so.</p>
+<p>The outline is a condensed review, not the MLA Handbook itself, and its own copyright page says it cannot cover every rule. Your instructor's instructions always come first.</p>
+<h4>Tags used on this page</h4>
+<div class="tw"><table><tr><th>Tag</th><th>Meaning</th></tr>
+<tr><td><span class="tag bk">Guide</span></td><td>A rule or example taken straight from the uploaded QuickStudy outline.</td></tr>
+<tr><td><span class="tag chk">Check</span></td><td>The outline contradicts itself, contains a likely typo, or differs from what I understand the MLA Handbook to say. Look it up before relying on it. All of them are collected in the appendix.</td></tr></table></div>
+<div class="call an"><b class="l">Analogy</b>Think of MLA style as a shipping label. Every parcel (source) gets the same few boxes filled in (who sent it, what it is, where it came from, when), so anyone can trace it back to its origin. The rules in this guide are just the instructions for filling in the boxes the same way every time.</div>
+</div></details>
+
+
 
 <details class="topic" id="start-map" open><summary><h3>The whole guide on one screen</h3></summary><div class="body">
 <div class="tw"><table><tr><th>Part</th><th>Question it answers</th><th>Chapters</th></tr>
@@ -984,46 +988,43 @@ When did Wordsworth write "Poem to Coleridge"?</div></li></ul>
 
 <section class="chapter" id="ch14" data-part="Part IV · Works Cited" data-title="14 · Works Cited: Examples">
 <header><h2><span class="cn">14</span>Works Cited: Examples</h2>
-<p>Every example from the outline, grouped by source type. Entries are shown flush left here; on your page, indent second and later lines half an inch.</p></header>
+<p>Every example from the outline, grouped by source type. Entries are shown with the hanging indent your page needs: second and later lines indent half an inch.</p></header>
 
 <details class="topic" id="ch14-books" open><summary><h3>Books</h3></summary><div class="body">
 <p><span class="tag bk">Guide</span></p>
 <h4>One author</h4>
-<div class="ex">Middlekauff, Robert. <i>The Glorious Cause: The American Revolution, 1763–1789</i>. Revised and expanded ed., Oxford UP, 2007.</div>
+<div class="ex"><span class="ent">Middlekauff, Robert. <i>The Glorious Cause: The American Revolution, 1763–1789</i>. Revised and expanded ed., Oxford UP, 2007.</span></div>
 <h4>Two authors or editors</h4>
-<div class="ex">Bernecker, Sven, and Fred Dretske, editors. <i>Knowledge: Readings in Contemporary Epistemology</i>. Oxford UP, 2000.</div>
+<div class="ex"><span class="ent">Bernecker, Sven, and Fred Dretske, editors. <i>Knowledge: Readings in Contemporary Epistemology</i>. Oxford UP, 2000.</span></div>
 <h4>Three or more authors or editors</h4>
-<div class="ex">George, Michael L., et al. <i>The Lean Six Sigma Pocket Toolbook</i>. McGraw-Hill, 2005.</div>
+<div class="ex"><span class="ent">George, Michael L., et al. <i>The Lean Six Sigma Pocket Toolbook</i>. McGraw-Hill, 2005.</span></div>
 <h4>Anthology or compilation</h4>
-<div class="ex">Williford, Lex, and Michael Martone, editors. <i>The Scribner Anthology of Contemporary Short Fiction</i>. Simon &amp; Schuster, 2007.</div>
+<div class="ex"><span class="ent">Williford, Lex, and Michael Martone, editors. <i>The Scribner Anthology of Contemporary Short Fiction</i>. Simon &amp; Schuster, 2007.</span></div>
 <h4>Work within an anthology or collection</h4>
-<div class="ex">Ueunten, Wesley Iwao. "Rising Up from a Sea of Discontent: The 1970 Koza Uprising in U.S.-Occupied Okinawa." <i>Militarized Currents: Toward a Decolonized Future in Asia and the Pacific</i>, edited by Setsu Shigematsu and Keith L. Camacho, U of Minnesota P, 2010, pp. 91–124.</div>
+<div class="ex"><span class="ent">Ueunten, Wesley Iwao. "Rising Up from a Sea of Discontent: The 1970 Koza Uprising in U.S.-Occupied Okinawa." <i>Militarized Currents: Toward a Decolonized Future in Asia and the Pacific</i>, edited by Setsu Shigematsu and Keith L. Camacho, U of Minnesota P, 2010, pp. 91–124.</span></div>
 <h4>Translated book, focus on the translation</h4>
-<div class="ex">Rabassa, Gregory, translator. <i>One Hundred Years of Solitude</i>. By Gabriel Garcia Marquez, Random House, 1995.</div>
+<div class="ex"><span class="ent">Rabassa, Gregory, translator. <i>One Hundred Years of Solitude</i>. By Gabriel Garcia Marquez, Random House, 1995.</span></div>
 <h4>Translated book, focus not mainly on the translation</h4>
-<div class="ex">Garcia Marquez, Gabriel. <i>One Hundred Years of Solitude</i>. Translated by Gregory Rabassa, Random House, 1995.</div>
+<div class="ex"><span class="ent">Garcia Marquez, Gabriel. <i>One Hundred Years of Solitude</i>. Translated by Gregory Rabassa, Random House, 1995.</span></div>
 <h4>Book with multiple editions</h4>
-<div class="ex"><i>MLA Handbook</i>. 9th ed., Modern Language Association of America, 2021.</div>
+<div class="ex"><span class="ent"><i>MLA Handbook</i>. 9th ed., Modern Language Association of America, 2021.</span></div>
 <p>Sources dated before 1900 may be cited with the city of publication in place of the publisher.</p>
 </div></details>
 
 <details class="topic" id="ch14-periodicals" open><summary><h3>Periodicals: journals, newspapers, magazines</h3></summary><div class="body">
 <p><span class="tag bk">Guide</span></p>
 <h4>Article in a scholarly journal</h4>
-<div class="ex">Connell, R. W., and James W. Messerschmidt. "Hegemonic Masculinity: Rethinking the Concept." <i>Gender and Society</i>, vol. 19, no. 6, 2005, pp. 829–59.
-Love, Glen A. "Shakespeare's Origin of Species and Darwin's Tempest." <i>Configurations</i>, vol. 18, no. 2, 2010, pp. 121–40.
-Cowdery, Lauren T. "Henry James and the 'Transcendent Adventure': The Search for the Self in the Introduction to <i>The Tempest</i>." <i>The Henry James Review</i>, vol. 3, no. 2, 1982, pp. 145–53.</div>
+<div class="ex"><span class="ent">Connell, R. W., and James W. Messerschmidt. "Hegemonic Masculinity: Rethinking the Concept." <i>Gender and Society</i>, vol. 19, no. 6, 2005, pp. 829–59.</span><span class="ent">Love, Glen A. "Shakespeare's Origin of Species and Darwin's Tempest." <i>Configurations</i>, vol. 18, no. 2, 2010, pp. 121–40.</span><span class="ent">Cowdery, Lauren T. "Henry James and the 'Transcendent Adventure': The Search for the Self in the Introduction to <i>The Tempest</i>." <i>The Henry James Review</i>, vol. 3, no. 2, 1982, pp. 145–53.</span></div>
 <h4>Journal article online, with URL</h4>
-<div class="ex">O'Carroll, John, and Chris Fleming. "The Dying of the Epic." <i>Anthropoetics</i>, vol. 16, no. 2, 2011. www.anthropoetics.ucla.edu/ap1602.</div>
+<div class="ex"><span class="ent">O'Carroll, John, and Chris Fleming. "The Dying of the Epic." <i>Anthropoetics</i>, vol. 16, no. 2, 2011. www.anthropoetics.ucla.edu/ap1602.</span></div>
 <h4>Article in an online database, with URL</h4>
-<div class="ex">Daft, Richard L., and Arie Y. Lewin. "Where Are the Theories for the 'New' Organizational Forms? An Editorial Essay." <i>Organization Science</i>, vol. 4, no. 4, 1993, pp. i–vi. <i>JSTOR</i>, www.jstor.org/stable/2635077.</div>
+<div class="ex"><span class="ent">Daft, Richard L., and Arie Y. Lewin. "Where Are the Theories for the 'New' Organizational Forms? An Editorial Essay." <i>Organization Science</i>, vol. 4, no. 4, 1993, pp. i–vi. <i>JSTOR</i>, www.jstor.org/stable/2635077.</span></div>
 <p>The database (<i>JSTOR</i>) is the second container.</p>
 <h4>Newspaper article</h4>
-<div class="ex">Savage, David G. "Redistricting Push Puts a Lot on Line." <i>Sun-Sentinel</i> [Fort Lauderdale], 14 Aug. 2011, p. 3A.</div>
+<div class="ex"><span class="ent">Savage, David G. "Redistricting Push Puts a Lot on Line." <i>Sun-Sentinel</i> [Fort Lauderdale], 14 Aug. 2011, p. 3A.</span></div>
 <h4>Magazine article</h4>
 <p>Abbreviate months, but not May, June or July. Do not give volume and issue numbers even if they are listed.</p>
-<div class="ex">Laurent, Olivier. "See What Undocumented Immigrants Carry Across the Border." <i>TIME Magazine</i>, 30 Jan. 2015, www.time.com/3647891/undocumented-immigrants-bags.
-"Why Are <i>The Economist's</i> Writers Anonymous?" <i>The Economist</i>, 4 Sept. 2013, www.economist.com/blogs/economist-explains/2013/09/economistexplains-itself-1.</div>
+<div class="ex"><span class="ent">Laurent, Olivier. "See What Undocumented Immigrants Carry Across the Border." <i>TIME Magazine</i>, 30 Jan. 2015, www.time.com/3647891/undocumented-immigrants-bags.</span><span class="ent">"Why Are <i>The Economist's</i> Writers Anonymous?" <i>The Economist</i>, 4 Sept. 2013, www.economist.com/blogs/economist-explains/2013/09/economistexplains-itself-1.</span></div>
 <div class="call cf"><b class="l"><span class="tag chk">Check</span> Details in the periodical examples</b>(1) The outline prints the TIME date as "30 Jan, 2015" with a comma after the month; I wrote it without. (2) The outline abbreviates all months except May, June and July. My understanding is that the Handbook spells out any month of four letters or fewer, so March and April are spelled out too. (3) Capitalization in the <i>Economist</i> title was normalized to title case.</div>
 </div></details>
 
